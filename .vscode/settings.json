@@ -25,7 +25,8 @@
     "less",
     "scss",
     "pcss",
-    "postcss"
+    "postcss",
+    "mdx"
   ],
   "tailwindCSS.hovers": true,
   "tailwindCSS.showPixelEquivalents": true,

@@ -1,6 +1,6 @@
 import nextVitals from 'eslint-config-next/core-web-vitals';
 import nextTs from 'eslint-config-next/typescript';
-
+import * as mdx from 'eslint-plugin-mdx';
 import js from '@eslint/js';
 import globals from 'globals';
 import reactHooks from 'eslint-plugin-react-hooks';
@@ -10,12 +10,66 @@ import stylistic from '@stylistic/eslint-plugin';
 import yml from 'eslint-plugin-yml';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import jsonc from 'eslint-plugin-jsonc'; // 引入 jsonc 插件
-
+import format from 'eslint-plugin-format';
 export default defineConfig([
   ...nextVitals,
   ...nextTs,
-  globalIgnores(['dist', '.next', '**/node_modules/**', '**/pnpm-lock.yaml', 'package-lock.json']),
+  globalIgnores([
+    'dist',
+    '.next',
+    '**/node_modules/**',
+    '**/pnpm-lock.yaml',
+    'package-lock.json',
+  ]),
   ...yml.configs['flat/recommended'],
+  {
+    ...mdx.flat,
+    // optional, if you want to lint code blocks at the same
+    processor: mdx.createRemarkProcessor({
+      lintCodeBlocks: true,
+      // optional, if you want to disable language mapper, set it to `false`
+      // if you want to override the default language mapper inside, you can provide your own
+      languageMapper: {},
+      // optional, same as the `parserOptions.remarkConfigPath`, you have to specify it twice unfortunately
+    }),
+  },
+  {
+    ...mdx.flatCodeBlocks,
+    rules: {
+      ...mdx.flatCodeBlocks.rules,
+      // if you want to override some rules for code blocks
+      'no-var': 'error',
+      'prefer-const': 'error',
+    },
+  },
+
+  {
+    files: ['**/*.mdx', '**/*.md'],
+    plugins: {
+      format,
+    },
+    rules: {
+      // 2. 调用底层引擎自动处理 Markdown 文本的排版（去除多余空格等）
+      'format/prettier': ['error', {
+        parser: 'mdx',
+        tabWidth: 2,
+        singleQuote: true, // 尽量和你的 JS 保持一致
+        endOfLine: 'auto',
+      }],
+      // 3. 防打架：在 MDX 文件中，把排版权全权交给 format，关闭容易冲突的 stylistic 规则
+      '@stylistic/indent': 'off',
+      '@stylistic/quotes': 'off',
+      '@stylistic/semi': 'off',
+      '@stylistic/comma-dangle': 'off',
+      '@stylistic/array-element-newline': 'off',
+      '@stylistic/array-bracket-newline': 'off',
+      '@stylistic/object-curly-spacing': 'off',
+      '@stylistic/jsx-quotes': 'off',
+      '@stylistic/jsx-wrap-multilines': 'off',
+    },
+  },
+
+
   ...jsonc.configs['flat/recommended-with-json'],
   ...jsonc.configs['flat/recommended-with-jsonc'],
   ...jsonc.configs['flat/recommended-with-json5'],
