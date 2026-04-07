@@ -1,4 +1,4 @@
-import BaseLink from '@/components/ui/BaseLink';
+import BaseLink from '@/components/app/AppLink';
 import { useTranslations } from 'next-intl';
 
 export default function HomePage() {

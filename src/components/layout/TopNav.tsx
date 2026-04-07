@@ -1,8 +1,8 @@
 'use client';
 import LocaleSwitcher from './LocaleSwitcher';
-import ThemeSwitcher from './ThemeSwitcher';
+import ThemeSwitcher from './ThemeButton';
 
-export default function AppNavClient() {
+export default function TopNav() {
   return (
     <header className="shadow dark:border-b dark:border-gray-700 h-16 ">
       <div className="max-w-5xl mx-auto flex items-center h-full px-3.5">

@@ -2,7 +2,7 @@
 import { LucideRefreshCcw } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
-import BaseLink from '../ui/BaseLink';
+import AppLink from './AppLink';
 import { useTranslations } from 'next-intl';
 
 export default function ErrorPage({
@@ -39,7 +39,7 @@ export default function ErrorPage({
               t.rich('error.not-find-desc', {
                 br: () => <br />,
                 back: (chunks) => <span onClick={() => router.back()} className="cursor-pointer text-primary hover:underline font-bold">{chunks}</span>,
-                home: (chunks) => <BaseLink href="/" className="text-primary hover:underline font-bold">{chunks}</BaseLink>,
+                home: (chunks) => <AppLink href="/" className="text-primary hover:underline font-bold">{chunks}</AppLink>,
               })
             }
           </p>
