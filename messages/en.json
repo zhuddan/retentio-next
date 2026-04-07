@@ -1,0 +1,23 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "contact": "Contact"
+  },
+  "theme": {
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "home": {
+    "welcome": "Welcome to our website!",
+    "hello": "Hello, {name}!"
+  },
+  "error": {
+    "reset": "Reset",
+    "not-find": "Resource Not Found",
+    "not-find-desc": "The page you are looking for does not exist. <br></br>Please try <back> going back </back> or return to the <home> home </home>.",
+    "unauthorized": "Unauthorized Access",
+    "forbidden": "Access Forbidden"
+  }
+}

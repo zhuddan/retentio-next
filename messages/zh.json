@@ -1,0 +1,23 @@
+{
+  "nav": {
+    "home": "首页",
+    "about": "关于",
+    "contact": "联系"
+  },
+  "theme": {
+    "light": "明亮",
+    "dark": "暗黑",
+    "system": "系统"
+  },
+  "home": {
+    "welcome": "欢迎来到我们的网站！",
+    "hello": "你好，{name}！"
+  },
+  "error": {
+    "reset": "重置",
+    "not-find": "资源未找到",
+    "not-find-desc": "您正在寻找的页面不存在。<br></br>请尝试 <back> 返回 </back> 或返回 <home> 首页 </home>。",
+    "unauthorized": "未授权访问",
+    "forbidden": "访问被禁止"
+  }
+}
