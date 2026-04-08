@@ -57,7 +57,7 @@ export default defineConfig([
         parser: 'mdx',
         tabWidth: 2,
         singleQuote: true, // 尽量和你的 JS 保持一致
-        endOfLine: 'lf',
+        endOfLine: 'auto',
       }],
       // 3. 防打架：在 MDX 文件中，把排版权全权交给 format，关闭容易冲突的 stylistic 规则
       '@stylistic/indent': 'off',

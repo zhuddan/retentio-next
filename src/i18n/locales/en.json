@@ -20,5 +20,46 @@
     "not-find-desc": "The page you are looking for does not exist. <br></br>Please try <back> going back </back> or return to the <home> home </home>.",
     "unauthorized": "Unauthorized Access",
     "forbidden": "Access Forbidden"
+  },
+  "guide-sidebar": {
+    "background": "Background",
+    "what-is-retentio": "What is Retentio",
+    "read-more": "Read more",
+    
+    "platform-notes": "Platform Notes",
+    
+    "getting-started": "Getting Started",
+    "key-concepts": "Key Concepts",
+    "decks": "Decks",
+    "cards": "Cards",
+    "facts": "Facts",
+    "field-image-and-audio": "Field, image, and audio",
+    "login-registration": "Login / Registration",
+    
+    "studying": "Studying",
+    "how-to-start": "How to start",
+    "show-answer": "Show answer",
+    "hard-or-easy": "Hard or Easy?",
+    
+    "adding-editing": "Adding / Editing",
+    "create-decks": "Create Decks",
+    "deck-name": "Deck name",
+    "add-fields": "Add fields",
+    "frequency-of-introduce-a-new-card": "Frequency of introduce a new card",
+    "edit-decks": "Edit Decks",
+    "delete-decks": "Delete Decks",
+    "add-facts": "Add Facts",
+    "edit-facts": "Edit Facts",
+    "hide-cards-delete-cards": "Hide Cards / Delete Cards",
+    
+    "importing": "Importing",
+    "importing-from-the-web": "Importing from the web",
+    "supported-format": "Supported format",
+    
+    "profile": "Profile",
+    "avatar-and-username": "Avatar and username",
+    "change-language": "Change language",
+    "change-theme": "Change theme",
+    "logout": "Logout"
   }
 }

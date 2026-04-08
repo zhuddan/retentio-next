@@ -1,4 +1,5 @@
 import * as ContentPage from '@/content/en/adding-editing/add-facts.mdx'
+import { Messages } from 'next-intl'
 
 export default async function Page(props:PageProps<'/guide/[[...slug]]'>) {
   const s = (await props.params).slug ?? []
@@ -12,7 +13,11 @@ export default async function Page(props:PageProps<'/guide/[[...slug]]'>) {
   )
 }
 
-// ✅ 加上 [0] 就能拿到正确的 key 类型了
-// type TranslateKey = Parameters<ReturnType<typeof useTranslations>>[0]
+export interface NavItem {
+  titleKey: keyof Messages['guide-sidebar'];
+  href?: string;
+  items?: NavItem[];
+}
+
 
 

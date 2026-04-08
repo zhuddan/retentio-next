@@ -20,5 +20,46 @@
     "not-find-desc": "您正在寻找的页面不存在。<br></br>请尝试 <back> 返回 </back> 或返回 <home> 首页 </home>。",
     "unauthorized": "未授权访问",
     "forbidden": "访问被禁止"
+  },
+  "guide-sidebar": {
+    "background": "背景",
+    "what-is-retentio": "什么是 Retentio",
+    "read-more": "了解更多",
+    
+    "platform-notes": "平台说明",
+    
+    "getting-started": "快速入门",
+    "key-concepts": "核心概念",
+    "decks": "卡组 (Decks)",
+    "cards": "卡片 (Cards)",
+    "facts": "事实 (Facts)",
+    "field-image-and-audio": "字段、图片与音频",
+    "login-registration": "登录与注册",
+    
+    "studying": "学习模式",
+    "how-to-start": "如何开始",
+    "show-answer": "显示答案",
+    "hard-or-easy": "困难还是容易？",
+    
+    "adding-editing": "添加与编辑",
+    "create-decks": "创建卡组",
+    "deck-name": "卡组名称",
+    "add-fields": "添加字段",
+    "frequency-of-introduce-a-new-card": "新卡片引入频率",
+    "edit-decks": "编辑卡组",
+    "delete-decks": "删除卡组",
+    "add-facts": "添加事实",
+    "edit-facts": "编辑事实",
+    "hide-cards-delete-cards": "隐藏与删除卡片",
+    
+    "importing": "导入",
+    "importing-from-the-web": "从网页导入",
+    "supported-format": "支持的格式",
+    
+    "profile": "个人资料",
+    "avatar-and-username": "头像与用户名",
+    "change-language": "更改语言",
+    "change-theme": "更改主题",
+    "logout": "退出登录"
   }
 }
