@@ -22,6 +22,8 @@
     "forbidden": "访问被禁止"
   },
   "guide-sidebar": {
+    "guide": "指南",
+
     "background": "背景",
     "what-is-retentio": "什么是 Retentio",
     "read-more": "了解更多",

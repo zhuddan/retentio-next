@@ -8,7 +8,7 @@ export interface NavItem {
 
 export const docsConfig: NavItem[] = [
   {
-    titleKey: 'background',
+    titleKey: 'guide',
     href: '/guide/index',
   },
   {

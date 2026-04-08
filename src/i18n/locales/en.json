@@ -22,6 +22,8 @@
     "forbidden": "Access Forbidden"
   },
   "guide-sidebar": {
+    "guide": "Guide",
+    
     "background": "Background",
     "what-is-retentio": "What is Retentio",
     "read-more": "Read more",
