@@ -11,8 +11,58 @@
     "system": "系统"
   },
   "home": {
-    "welcome": "欢迎来到我们的网站！",
-    "hello": "你好，{name}！"
+    "hero": {
+      "title": "记住更多，",
+      "titleHighlight": "记得更久",
+      "subtitle": "Retentio 使用经过科学验证的间隔重复算法，帮助您高效记忆任何内容——词汇、概念以及更多。",
+      "cta": "在 App Store 下载",
+      "learnMore": "了解更多",
+      "appPreview": "应用预览"
+    },
+    "about": {
+      "title": "关于 Retentio",
+      "description": "Retentio 是一款基于间隔重复科学的智能闪卡应用。它优化您的复习计划，让您花更少的时间学习却记住更多。无论是学习语言、备考还是掌握新技能，Retentio 都能适应您的记忆模式以实现最高效率。"
+    },
+    "features": {
+      "sectionTitle": "为什么选择 Retentio",
+      "verified": {
+        "title": "多语言支持",
+        "description": "支持多种语言，完整的国际化体验，让您用最舒适的语言学习。"
+      },
+      "algorithm": {
+        "title": "智能算法",
+        "description": "间隔重复算法根据您的学习节奏自适应调整，达到最佳记忆效果。"
+      },
+      "ui": {
+        "title": "精美设计",
+        "description": "简洁现代的界面设计，让学习成为一种享受而非负担。"
+      },
+      "ai": {
+        "title": "AI 驱动",
+        "description": "利用人工智能自动生成闪卡，优化您的学习计划。"
+      }
+    },
+    "howItWorks": {
+      "sectionTitle": "如何使用",
+      "step1": {
+        "title": "创建卡片",
+        "description": "手动添加闪卡或从多种来源导入，将它们整理到不同的卡组中便于管理。"
+      },
+      "step2": {
+        "title": "智能学习",
+        "description": "算法会在您即将遗忘之前安排复习，在最佳时间点巩固记忆。"
+      },
+      "step3": {
+        "title": "跟踪进度",
+        "description": "通过详细的统计数据和进度跟踪，直观地看到知识的积累增长。"
+      },
+      "readMore": "了解更多背后的科学原理"
+    },
+    "cta": {
+      "title": "今天就开始学习",
+      "subtitle": "加入数千名正在使用 Retentio 的学习者，记住更多，记得更久。",
+      "button": "在 App Store 下载"
+    }
   },
   "error": {
     "reset": "重置",
