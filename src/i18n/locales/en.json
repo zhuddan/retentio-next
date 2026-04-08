@@ -2,7 +2,8 @@
   "nav": {
     "home": "Home",
     "about": "About",
-    "contact": "Contact"
+    "guide": "Guide",
+    "dashboard": "Dashboard"
   },
   "theme": {
     "light": "Light",

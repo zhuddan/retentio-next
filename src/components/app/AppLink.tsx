@@ -1,7 +1,7 @@
-'use client';
-import type { ComponentProps } from 'react';
-import clsx from 'clsx';
-import NextLink from 'next/link';
+'use client'
+import type { ComponentProps } from 'react'
+import clsx from 'clsx'
+import NextLink from 'next/link'
 
 interface AppLinkProps extends ComponentProps<typeof NextLink> {
   isActive?: boolean
@@ -20,7 +20,7 @@ export default function AppLink({
         clsx(
           isActive
             ? 'text-accent font-bold'
-            : 'text-default-600',
+            : 'text-default-600 hover:text-default-900',
           className,
         )
       }
@@ -28,5 +28,5 @@ export default function AppLink({
     >
       {children}
     </NextLink>
-  );
+  )
 }

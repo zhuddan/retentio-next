@@ -1,8 +1,8 @@
-import BaseLink from '@/components/app/AppLink';
-import { useTranslations } from 'next-intl';
+import BaseLink from '@/components/app/AppLink'
+import { useTranslations } from 'next-intl'
 
 export default function HomePage() {
-  const t = useTranslations();
+  const t = useTranslations()
   return (
     <div className="flex items-center flex-col">
       <h1 className="text-3xl font-bold">{t('home.welcome')}</h1>
@@ -12,5 +12,5 @@ export default function HomePage() {
         <BaseLink href="/about" className="px-4 py-2 rounded-full flex-1 text-center bg-gray-300/10 text-primary">{t('nav.about')}</BaseLink>
       </nav>
     </div>
-  );
+  )
 }

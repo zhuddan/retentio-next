@@ -1,7 +1,7 @@
-'use client';
-import type { ModalDialogProps, UseOverlayStateReturn } from '@heroui/react';
-import { Modal } from '@heroui/react';
-import AppButton from './AppButton';
+'use client'
+import type { ModalDialogProps, UseOverlayStateReturn } from '@heroui/react'
+import { Modal } from '@heroui/react'
+import AppButton from './AppButton'
 
 interface AppModalProps extends UseOverlayStateReturn {
   title?: string
@@ -23,13 +23,13 @@ export default function AppModal({
   footer,
 }: AppModalProps) {
   function handleComfirm() {
-    close();
-    onComfirm?.();
+    close()
+    onComfirm?.()
   }
 
   function handleCancel() {
-    close();
-    onCancel?.();
+    close()
+    onCancel?.()
   }
 
   return (
@@ -80,5 +80,5 @@ export default function AppModal({
       </Modal.Container>
     </Modal.Backdrop>
 
-  );
+  )
 }

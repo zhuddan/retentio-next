@@ -1,5 +1,5 @@
-import TopNav from '@/components/layout/TopNav';
-import AppContent from '@/components/app/AppContent';
+import TopNav from '@/components/layout/TopNav'
+import AppContent from '@/components/app/AppContent'
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
@@ -7,5 +7,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <TopNav />
       <AppContent>{children}</AppContent>
     </section>
-  );
+  )
 }
+
+
+

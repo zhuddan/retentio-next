@@ -1,17 +1,17 @@
-'use client';
-import { Moon, Sun } from 'lucide-react';
-import { useTheme } from 'next-themes';
-import { useCallback } from 'react';
-import ClientOnly from '../app/ClientOnly';
-import { Button } from '@heroui/react';
+'use client'
+import { Moon, Sun } from 'lucide-react'
+import { useTheme } from 'next-themes'
+import { useCallback } from 'react'
+import ClientOnly from '../app/ClientOnly'
+import { Button } from '@heroui/react'
 
 function ThemeButtonInner() {
-  const { resolvedTheme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme()
   const toggleTheme = useCallback(() => {
     setTheme((theme) => {
-      return theme === 'light' ? 'dark' : 'light';
-    });
-  }, [setTheme]);
+      return theme === 'light' ? 'dark' : 'light'
+    })
+  }, [setTheme])
 
   return (
     <Button
@@ -25,7 +25,7 @@ function ThemeButtonInner() {
           : <Moon size={16} />
       }
     </Button>
-  );
+  )
 }
 
 export default function ThemeButton() {
@@ -33,5 +33,5 @@ export default function ThemeButton() {
     <ClientOnly>
       <ThemeButtonInner />
     </ClientOnly>
-  );
+  )
 }

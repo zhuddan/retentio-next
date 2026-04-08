@@ -1,15 +1,30 @@
-'use client';
-import LocaleSwitcher from './LocaleSwitcher';
-import ThemeSwitcher from './ThemeButton';
+'use client'
+import LocaleSwitcher from './LocaleSwitcher'
+import ThemeSwitcher from './ThemeButton'
+import AppLogo from '../app/AppLogo'
+import useAppNavMenu from '@/hooks/useAppNavMenu'
+import { AppButtonLink } from '../app/AppButtonLink'
 
 export default function TopNav() {
+  const { navMenu } = useAppNavMenu()
   return (
     <header className="shadow dark:border-b dark:border-gray-700 h-16 ">
       <div className="max-w-5xl mx-auto flex items-center h-full px-3.5">
-        <div className="flex-1 flex justify-start">
-          Next
-        </div>
-        <div className="flex-1 flex justify-center">
+        <div className="flex-1 flex justify-start gap-4">
+          <AppLogo />
+          <ul className="flex gap-2 items-center">
+            {navMenu.map((item) => (
+              <li key={item.href}>
+                <AppButtonLink
+                  href={item.href}
+                  style={{ '--radius':'0.1em' }}
+                  variant={item.isActive ? 'primary' : 'ghost'}
+                >
+                  {item.title}
+                </AppButtonLink>
+              </li>
+            ))}
+          </ul>
         </div>
         <div className="flex-1 flex justify-end gap-2">
           <LocaleSwitcher />
@@ -17,5 +32,5 @@ export default function TopNav() {
         </div>
       </div>
     </header>
-  );
+  )
 }

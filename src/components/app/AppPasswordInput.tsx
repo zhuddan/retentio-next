@@ -1,8 +1,8 @@
-'use client';
-import type { AppInputProps } from './AppInput';
-import { Eye, EyeOff } from 'lucide-react';
-import { useCallback, useMemo, useState } from 'react';
-import AppInput from './AppInput';
+'use client'
+import type { AppInputProps } from './AppInput'
+import { Eye, EyeOff } from 'lucide-react'
+import { useCallback, useMemo, useState } from 'react'
+import AppInput from './AppInput'
 
 export interface AppPasswordInputProps extends AppInputProps {
 
@@ -11,19 +11,19 @@ export default function AppPasswordInput({
   inputProps: _inputProps,
   ...props
 }: AppPasswordInputProps) {
-  const [isVisible, setIsVisible] = useState(false);
+  const [isVisible, setIsVisible] = useState(false)
 
   const toggleVisibility = useCallback((e: React.MouseEvent<HTMLButtonElement>) => {
-    e.stopPropagation();
-    setIsVisible(!isVisible);
-  }, [isVisible]);
+    e.stopPropagation()
+    setIsVisible(!isVisible)
+  }, [isVisible])
 
   const inputProps = useMemo(() => {
     return {
       type: isVisible ? 'text' : 'password',
       ..._inputProps,
-    } satisfies Omit<AppInputProps['inputProps'], 'children'>;
-  }, [isVisible, _inputProps]);
+    } satisfies Omit<AppInputProps['inputProps'], 'children'>
+  }, [isVisible, _inputProps])
 
   return (
     <AppInput
@@ -41,5 +41,5 @@ export default function AppPasswordInput({
         </button>
       )}
     />
-  );
+  )
 }

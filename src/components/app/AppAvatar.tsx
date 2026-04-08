@@ -1,7 +1,7 @@
-import type { AvatarFallbackProps, AvatarImageProps, AvatarProps } from '@heroui/react';
-import { Avatar } from '@heroui/react';
+import type { AvatarFallbackProps, AvatarImageProps, AvatarProps } from '@heroui/react'
+import { Avatar } from '@heroui/react'
 
-export type AppAvatarProps = AvatarProps & AvatarImageProps & AvatarFallbackProps;
+export type AppAvatarProps = AvatarProps & AvatarImageProps & AvatarFallbackProps
 
 export default function AppAvatar({
   size,
@@ -14,7 +14,7 @@ export default function AppAvatar({
   ...imgProps
 
 }: AppAvatarProps) {
-  const _src = src ?? '/logo.svg';
+  const _src = src ?? '/logo.svg'
   return (
     <Avatar
       color={color}
@@ -36,5 +36,5 @@ export default function AppAvatar({
         )
       }
     </Avatar>
-  );
+  )
 }

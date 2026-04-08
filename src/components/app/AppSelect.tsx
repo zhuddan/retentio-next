@@ -1,9 +1,9 @@
-'use client';
+'use client'
 
-import type { Key, SelectProps } from '@heroui/react';
-import type { ReactNode } from 'react';
-import { Label, ListBox, Select } from '@heroui/react';
-import { useState } from 'react';
+import type { Key, SelectProps } from '@heroui/react'
+import type { ReactNode } from 'react'
+import { Label, ListBox, Select } from '@heroui/react'
+import { useState } from 'react'
 
 export interface AppSelectItem {
   id: string
@@ -24,15 +24,15 @@ export default function AppSelect({
   placeholder,
   ...rest
 }: AppSelectProps) {
-  const [state, setState] = useState<Key | null>((controlledValue as Key | null) ?? null);
+  const [state, setState] = useState<Key | null>((controlledValue as Key | null) ?? null)
 
-  const value = (controlledValue as Key | null) ?? state;
+  const value = (controlledValue as Key | null) ?? state
 
   function handleChange(value: Key | null) {
     if (controlledValue === undefined) {
-      setState(value);
+      setState(value)
     }
-    onChange?.(value);
+    onChange?.(value)
   }
 
   return (
@@ -59,5 +59,5 @@ export default function AppSelect({
         </ListBox>
       </Select.Popover>
     </Select>
-  );
+  )
 }

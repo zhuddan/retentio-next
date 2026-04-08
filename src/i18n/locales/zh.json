@@ -2,7 +2,8 @@
   "nav": {
     "home": "首页",
     "about": "关于",
-    "contact": "联系"
+    "guide": "指南",
+    "dashboard": "仪表盘"
   },
   "theme": {
     "light": "明亮",

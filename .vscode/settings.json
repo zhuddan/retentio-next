@@ -28,13 +28,19 @@
     "postcss",
     "mdx"
   ],
+  "files.associations": {
+    "*.css": "tailwindcss"
+  },
   "tailwindCSS.hovers": true,
   "tailwindCSS.showPixelEquivalents": true,
-  "tailwindCSS.experimental.configFile": "app/globals.css",
+  "tailwindCSS.experimental.configFile": "../src/app/globals.css",
   "tailwindCSS.experimental.classRegex": [
     [
       "([\"'`][^\"'`]*.*?[\"'`])",
       "[\"'`]([^\"'`]*).*?[\"'`]"
     ]
+  ],
+  "cSpell.words": [
+    "Retentio"
   ]
 }

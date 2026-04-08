@@ -1,26 +1,26 @@
-import { setLocale } from '@/actions/locale';
-import { useLocale } from 'next-intl';
-import { startTransition, useMemo } from 'react';
-import { Dropdown, Label, Selection } from '@heroui/react';
-import { Check, Languages } from 'lucide-react';
+import { setLocale } from '@/actions/locale'
+import { useLocale } from 'next-intl'
+import { startTransition, useMemo } from 'react'
+import { Dropdown, Label, Selection } from '@heroui/react'
+import { Check, Languages } from 'lucide-react'
 
-import { Button } from '@heroui/react';
-import { locales } from '@/lib/locale.client';
-import clsx from 'clsx';
+import { Button } from '@heroui/react'
+import { locales } from '@/lib/locale.client'
+import clsx from 'clsx'
 export default function LocaleSwitcher() {
-  const locale = useLocale();
+  const locale = useLocale()
 
   const handleSwitch = (keys: Selection) => {
-    if(!keys) return;
+    if(!keys) return
     startTransition(async () => {
-      const [locale] = keys;
-      await setLocale(`${locale}`);
-    });
-  };
+      const [locale] = keys
+      await setLocale(`${locale}`)
+    })
+  }
 
   const currentLocale = useMemo(()=>{
-    return (new Set([locale])) as unknown as Selection;
-  },[locale]);
+    return (new Set([locale])) as unknown as Selection
+  },[locale])
 
   return (
     <Dropdown>
@@ -51,12 +51,12 @@ export default function LocaleSwitcher() {
                   </Dropdown.ItemIndicator>
                   <Label className={clsx(locale === item.value ? 'text-primary' : '')}>{item.name}</Label>
                 </Dropdown.Item>
-              );
+              )
             })}
           </Dropdown.Section>
         </Dropdown.Menu>
       </Dropdown.Popover>
     </Dropdown>
 
-  );
+  )
 }

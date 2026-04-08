@@ -1,7 +1,7 @@
 
-import type { ButtonProps } from '@heroui/react';
-import type { ReactNode } from 'react';
-import { Button, Spinner } from '@heroui/react';
+import type { ButtonProps } from '@heroui/react'
+import type { ReactNode } from 'react'
+import { Button, Spinner } from '@heroui/react'
 
 export interface AppButtonProps extends ButtonProps {
   icon?: ReactNode
@@ -32,7 +32,7 @@ export default function AppButton({
         </>
       )}
     </Button>
-  );
+  )
 }
 
 export function SubmitButton(props?: Omit<AppButtonProps, 'type'>) {
@@ -44,7 +44,7 @@ export function SubmitButton(props?: Omit<AppButtonProps, 'type'>) {
     >
       {props?.children || '提交'}
     </AppButton>
-  );
+  )
 }
 
 export function ResetButton(props?: Omit<AppButtonProps, 'type'>) {
@@ -57,5 +57,5 @@ export function ResetButton(props?: Omit<AppButtonProps, 'type'>) {
     >
       {props?.children || '重置'}
     </AppButton>
-  );
+  )
 }

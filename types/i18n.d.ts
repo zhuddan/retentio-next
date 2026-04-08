@@ -1,6 +1,6 @@
-import 'next-intl';
-import messages from '@/messages/en.json';
-import { Locale } from '@/lib/locale';
+import 'next-intl'
+import messages from '@/i18n/locales/en.json'
+import { Locale } from '@/lib/locale'
 
 declare module 'next-intl' {
   interface AppConfig {
@@ -9,4 +9,4 @@ declare module 'next-intl' {
   }
 }
 
-export {};
+export {}

@@ -1,5 +1,5 @@
-'use client';
-import { Locale } from 'next-intl';
+'use client'
+import { Locale } from 'next-intl'
 
 export const locales = [
   {
@@ -10,4 +10,4 @@ export const locales = [
     name: '中文',
     value: 'zh',
   },
-] satisfies { name: string; value: Locale }[];
+] satisfies { name: string; value: Locale }[]

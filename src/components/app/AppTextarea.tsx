@@ -1,7 +1,7 @@
-import type { TextAreaProps, TextFieldProps } from '@heroui/react';
-import type { ReactNode } from 'react';
-import { Description, FieldError, InputGroup, Label, TextField } from '@heroui/react';
-import { useMemo } from 'react';
+import type { TextAreaProps, TextFieldProps } from '@heroui/react'
+import type { ReactNode } from 'react'
+import { Description, FieldError, InputGroup, Label, TextField } from '@heroui/react'
+import { useMemo } from 'react'
 
 export interface AppInputProps extends TextFieldProps {
   label: ReactNode
@@ -22,8 +22,8 @@ export default function AppInput({
   ...rest
 }: AppInputProps) {
   const variant = useMemo(() => {
-    return inputProps?.variant;
-  }, [inputProps?.variant]);
+    return inputProps?.variant
+  }, [inputProps?.variant])
   return (
     <TextField {...rest}>
       {
@@ -39,5 +39,5 @@ export default function AppInput({
       }
       <FieldError />
     </TextField>
-  );
+  )
 }

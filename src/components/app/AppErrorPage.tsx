@@ -1,9 +1,9 @@
-'use client';
-import { LucideRefreshCcw } from 'lucide-react';
-import { useRouter } from 'next/navigation';
-import { useEffect } from 'react';
-import AppLink from './AppLink';
-import { useTranslations } from 'next-intl';
+'use client'
+import { LucideRefreshCcw } from 'lucide-react'
+import { useRouter } from 'next/navigation'
+import { useEffect } from 'react'
+import AppLink from './AppLink'
+import { useTranslations } from 'next-intl'
 
 export default function ErrorPage({
   code,
@@ -16,13 +16,13 @@ export default function ErrorPage({
   error?: Error & { digest?: string } | Error
   reset?: () => void
 }) {
-  const router = useRouter();
-  const t = useTranslations();
+  const router = useRouter()
+  const t = useTranslations()
   useEffect(() => {
     // Log the error to an error reporting service
 
-    console.log(error);
-  }, [error]);
+    console.log(error)
+  }, [error])
 
   return (
     <div className="flex-1 flex flex-col items-center justify-center h-screen bg-linear-to-r dark:from-gray-950 dark:to-gray-800 dark:text-white ">
@@ -65,5 +65,5 @@ export default function ErrorPage({
         )
       }
     </div>
-  );
+  )
 }

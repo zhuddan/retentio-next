@@ -1,11 +1,11 @@
-'use client';
-import type { ButtonVariants } from '@heroui/react';
-import type { ComponentProps } from 'react';
-import { buttonVariants } from '@heroui/react';
-import clsx from 'clsx';
-import NextLink from 'next/link';
+'use client'
+import type { ButtonVariants } from '@heroui/react'
+import type { ComponentProps } from 'react'
+import { buttonVariants } from '@heroui/react'
+import clsx from 'clsx'
+import NextLink from 'next/link'
 
-type AppLinkProps = ComponentProps<typeof NextLink> & ButtonVariants;
+type AppLinkProps = ComponentProps<typeof NextLink> & ButtonVariants
 
 export function AppButtonLink({
   children,
@@ -33,5 +33,5 @@ export function AppButtonLink({
     >
       {children}
     </NextLink>
-  );
+  )
 }

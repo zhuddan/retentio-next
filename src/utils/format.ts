@@ -1,56 +1,56 @@
 // import type { IFormItemItems } from '@/components/schema/SchemaForm'
 
 export function urlSearchParamsToObject(params: URLSearchParams) {
-  const obj: Record<string, string | string[]> = {};
+  const obj: Record<string, string | string[]> = {}
   for (const [k, v] of params) {
     obj[k] = k in obj
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       ? ([] as string[]).concat(obj[k] as any, v)
-      : v;
+      : v
   }
-  return obj;
+  return obj
 }
 
 export function formatErrorMessage(error: unknown, defaultError: string = ''): string {
   if (error instanceof AggregateError) {
     return error.errors.map((err) => {
       if (err instanceof Error) {
-        return err.message;
+        return err.message
       }
-      return JSON.stringify(err);
-    }).join('; ');
+      return JSON.stringify(err)
+    }).join('; ')
   }
   if (error instanceof Error) {
-    return error.message;
+    return error.message
   }
   if (typeof error === 'string') {
-    return error;
+    return error
   }
   if (defaultError) {
-    return defaultError;
+    return defaultError
   }
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   if ('message' in (error as any) && typeof (error as any).message === 'string') {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    return (error as any).message;
+    return (error as any).message
   }
-  const msg = JSON.stringify(error) || '未知错误';
-  return msg;
+  const msg = JSON.stringify(error) || '未知错误'
+  return msg
 }
 
 export function formDataToObject(formData: FormData) {
-  const obj: Record<string, FormDataEntryValue | FormDataEntryValue[]> = {};
+  const obj: Record<string, FormDataEntryValue | FormDataEntryValue[]> = {}
   for (const [key, value] of formData.entries()) {
     if (key in obj) {
       obj[key] = Array.isArray(obj[key])
         ? [...obj[key], value]
-        : [obj[key], value];
+        : [obj[key], value]
     }
     else {
-      obj[key] = value;
+      obj[key] = value
     }
   }
-  return obj;
+  return obj
 }
 
 // export function getLabelByValue(labels: IFormItemItems, value: number | string) {

@@ -1,16 +1,16 @@
-import nextVitals from 'eslint-config-next/core-web-vitals';
-import nextTs from 'eslint-config-next/typescript';
-import * as mdx from 'eslint-plugin-mdx';
-import js from '@eslint/js';
-import globals from 'globals';
-import reactHooks from 'eslint-plugin-react-hooks';
-import reactRefresh from 'eslint-plugin-react-refresh';
-import tseslint from 'typescript-eslint';
-import stylistic from '@stylistic/eslint-plugin';
-import yml from 'eslint-plugin-yml';
-import { defineConfig, globalIgnores } from 'eslint/config';
-import jsonc from 'eslint-plugin-jsonc'; // 引入 jsonc 插件
-import format from 'eslint-plugin-format';
+import nextVitals from 'eslint-config-next/core-web-vitals'
+import nextTs from 'eslint-config-next/typescript'
+import * as mdx from 'eslint-plugin-mdx'
+import js from '@eslint/js'
+import globals from 'globals'
+import reactHooks from 'eslint-plugin-react-hooks'
+import reactRefresh from 'eslint-plugin-react-refresh'
+import tseslint from 'typescript-eslint'
+import stylistic from '@stylistic/eslint-plugin'
+import yml from 'eslint-plugin-yml'
+import { defineConfig, globalIgnores } from 'eslint/config'
+import jsonc from 'eslint-plugin-jsonc' // 引入 jsonc 插件
+import format from 'eslint-plugin-format'
 export default defineConfig([
   ...nextVitals,
   ...nextTs,
@@ -21,7 +21,11 @@ export default defineConfig([
     '**/pnpm-lock.yaml',
     'package-lock.json',
   ]),
+
+  // ----------- yml -----------
   ...yml.configs['flat/recommended'],
+
+  // ----------- mdx -----------
   {
     ...mdx.flat,
     // optional, if you want to lint code blocks at the same
@@ -42,7 +46,6 @@ export default defineConfig([
       'prefer-const': 'error',
     },
   },
-
   {
     files: ['**/*.mdx', '**/*.md'],
     plugins: {
@@ -69,7 +72,7 @@ export default defineConfig([
     },
   },
 
-
+  // ----------- json -----------
   ...jsonc.configs['flat/recommended-with-json'],
   ...jsonc.configs['flat/recommended-with-jsonc'],
   ...jsonc.configs['flat/recommended-with-json5'],
@@ -100,7 +103,7 @@ export default defineConfig([
     rules: {
       '@stylistic/indent': ['error', 2],
       '@stylistic/quotes': ['error', 'single', { avoidEscape: true }],
-      '@stylistic/semi': ['error', 'always'],
+      '@stylistic/semi': ['error', 'never'],
       '@stylistic/comma-dangle': ['error', 'always-multiline'],
       '@stylistic/object-curly-spacing': ['error', 'always'],
       '@stylistic/array-bracket-spacing': ['error', 'never'],
@@ -121,13 +124,40 @@ export default defineConfig([
           prop: 'parens-new-line', // 作为 props 传递时
         },
       ],
+
+      // ----------- 数组 -----------
       '@stylistic/array-element-newline': ['error', 'consistent'],
       '@stylistic/array-bracket-newline': ['error', 'consistent'],
       '@typescript-eslint/consistent-type-definitions': ['error', 'interface'],
       '@typescript-eslint/no-empty-object-type': ['error', {
         allowInterfaces: 'with-single-extends',
       }],
+
+      // ----------- 模板字符串 -----------
       'prefer-template': 'error',
+
+      // ----------- jsx 属性排版相关规则 -----------
+      // 1. 控制每行最多几个属性：当标签跨越多行时，强制每行只能有 1 个属性
+      '@stylistic/jsx-max-props-per-line': ['error', { maximum: 1, when: 'multiline' }],
+      // 2. 强制第一个属性换行：只要标签内有换行，第一个属性必须另起一行
+      '@stylistic/jsx-first-prop-new-line': ['error', 'multiline-multiprop'],
+      // 3. 控制闭合标签 `>` 的位置：标签跨多行时，`>` 必须独立占一行，并且和开头的 `<` 对齐
+      '@stylistic/jsx-closing-bracket-location': ['error', 'tag-aligned'],
+      // 4. 控制属性的缩进（通常是 2 个空格，防止换行后缩进错乱）
+      '@stylistic/jsx-indent-props': ['error', 2],
+
+
+      // 1. 细化对象大括号的换行规则（精确覆盖普通对象、解构赋值、导入导出）
+      '@stylistic/object-curly-newline': ['error', {
+        ObjectExpression: { multiline: true, consistent: true }, // 普通对象
+        ObjectPattern: { multiline: true, consistent: true }, // 解构赋值（如你的 props）
+        ImportDeclaration: { multiline: true, consistent: true },
+        ExportDeclaration: { multiline: true, consistent: true },
+      }],
+
+      // 2. 函数括号的换行规则：当参数内部有换行时，外部的括号也能保持一致
+      '@stylistic/function-paren-newline': ['error', 'consistent'],
+
     },
   },
   {
@@ -136,4 +166,4 @@ export default defineConfig([
       'react-refresh/only-export-components': 'off',
     },
   },
-]);
+])

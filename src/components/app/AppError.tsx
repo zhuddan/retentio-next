@@ -1,12 +1,12 @@
-import { Alert } from '@heroui/react';
-import { formatErrorMessage } from '@/utils/format';
+import { Alert } from '@heroui/react'
+import { formatErrorMessage } from '@/utils/format'
 
 export default function AppError({
   error,
 }: { error: Error | string | null | undefined }) {
   if (!error)
-    return null;
-  const message = formatErrorMessage(error);
+    return null
+  const message = formatErrorMessage(error)
   return (
     <Alert status="danger">
       <Alert.Indicator />
@@ -17,5 +17,5 @@ export default function AppError({
         </Alert.Description>
       </Alert.Content>
     </Alert>
-  );
+  )
 }

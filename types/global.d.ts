@@ -21,14 +21,14 @@ declare global {
   }
 
   type ActionFunction<T = any>
-    = (state: ActionState<T> | null, formData: FormData) => ActionState<T> | Promise<ActionState<T> | null> | null;
+    = (state: ActionState<T> | null, formData: FormData) => ActionState<T> | Promise<ActionState<T> | null> | null
 
   type ActionFunctionPayload<T = any, U = any>
-    = (payload: U, state: ActionState<T> | null, formData: FormData) => ActionState<T> | Promise<ActionState<T> | null>;
+    = (payload: U, state: ActionState<T> | null, formData: FormData) => ActionState<T> | Promise<ActionState<T> | null>
 
   type KeyOfStringOrNumber<T> = {
     [K in keyof T]: T[K] extends string | number ? K : never
-  }[keyof T];
+  }[keyof T]
 
   interface Pagination<T> {
     items: T[]
@@ -43,16 +43,16 @@ declare global {
     page?: number
     direction?: string
     column?: string
-  } & Partial<T>;
+  } & Partial<T>
 
   type RequireKeys<
     T,
     K extends keyof T = never,
-  > = Partial<T> & Required<Pick<T, K>>;
+  > = Partial<T> & Required<Pick<T, K>>
 
   type EntityDTO<T> = {
     [K in keyof T]: T[K];
-  };
+  }
 }
 
-export {};
+export {}
