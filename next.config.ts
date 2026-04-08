@@ -5,6 +5,8 @@ const nextConfig: NextConfig = {
   /* config options here */
 };
 
-const withNextIntl = createNextIntlPlugin();
+const withNextIntl = createNextIntlPlugin({
+
+});
 
 export default withNextIntl(nextConfig);

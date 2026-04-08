@@ -1,5 +1,5 @@
-import clsx from 'clsx'
-import { APP_NAME } from '@/config/app'
+import clsx from 'clsx';
+import { APP_NAME } from '@/config/app';
 
 export default function AppLogo({ className }: { className?: string }) {
   return (
@@ -23,5 +23,5 @@ export default function AppLogo({ className }: { className?: string }) {
         {APP_NAME}
       </span>
     </div>
-  )
+  );
 }
