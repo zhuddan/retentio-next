@@ -1,3 +1,9 @@
+import ContentPage from '@/content/en/adding-editing/add-facts.mdx'
+
 export default function Page() {
-  return <div>page</div>
+  return (
+    <article>
+      <ContentPage />
+    </article>
+  )
 }
