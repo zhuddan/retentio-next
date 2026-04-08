@@ -8,7 +8,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   const [mobileOpen, setMobileOpen] = useState(false)
 
   return (
-    <div className="flex">
+    <div className="flex ">
       <GuideSidebar mobileOpen={mobileOpen} onMobileOpenChange={setMobileOpen} />
       <GuideContent onOpenMenu={() => setMobileOpen(true)}>
         {children}

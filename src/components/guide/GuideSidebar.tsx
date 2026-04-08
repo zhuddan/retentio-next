@@ -129,7 +129,7 @@ export default function GuideSidebar({
       </aside>
 
       {/* Desktop sidebar */}
-      <aside className="hidden sm:block w-56 shrink-0 overflow-y-auto sticky top-16 h-[calc(100vh-4rem-28px)] border-r border-gray-200 dark:border-gray-700">
+      <aside className="hidden sm:block w-56 shrink-0 overflow-y-auto sticky top-16 max-h-[calc(100vh-4rem)] self-start border-r border-gray-200 dark:border-gray-700">
         <SidebarContent pathname={pathname} />
       </aside>
     </>

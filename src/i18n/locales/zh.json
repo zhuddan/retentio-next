@@ -71,6 +71,12 @@
     "unauthorized": "未授权访问",
     "forbidden": "访问被禁止"
   },
+  "footer": {
+    "tagline": "记住更多，记得更久。",
+    "privacy": "隐私政策",
+    "terms": "服务条款",
+    "contact": "联系我们"
+  },
   "guide-sidebar": {
     "menu": "菜单",
     "guide": "指南",

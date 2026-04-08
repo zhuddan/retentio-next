@@ -71,6 +71,12 @@
     "unauthorized": "Unauthorized Access",
     "forbidden": "Access Forbidden"
   },
+  "footer": {
+    "tagline": "Remember More, For Longer.",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "contact": "Contact"
+  },
   "guide-sidebar": {
     "menu": "Menu",
     "guide": "Guide",
