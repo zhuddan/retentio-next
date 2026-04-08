@@ -1,12 +1,18 @@
+'use client'
+
+import { useState } from 'react'
 import GuideSidebar from '@/components/guide/GuideSidebar'
+import GuideContent from '@/components/guide/GuideContent'
 
 export default function Layout({ children }: { children: React.ReactNode }) {
+  const [mobileOpen, setMobileOpen] = useState(false)
+
   return (
     <div className="flex">
-      <GuideSidebar />
-      <div className="flex-1 min-w-0 p-4">
+      <GuideSidebar mobileOpen={mobileOpen} onMobileOpenChange={setMobileOpen} />
+      <GuideContent onOpenMenu={() => setMobileOpen(true)}>
         {children}
-      </div>
+      </GuideContent>
     </div>
   )
 }

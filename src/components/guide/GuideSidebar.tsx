@@ -3,7 +3,7 @@
 import { useState, useCallback } from 'react'
 import { usePathname } from 'next/navigation'
 import { useTranslations } from 'next-intl'
-import { ChevronDown, Menu, X } from 'lucide-react'
+import { ChevronDown, X } from 'lucide-react'
 import clsx from 'clsx'
 import AppLink from '@/components/app/AppLink'
 import type { NavItem } from '@/config/guide'
@@ -95,31 +95,18 @@ function SidebarContent({ pathname }: { pathname: string; }) {
   )
 }
 
-export default function GuideSidebar() {
+export default function GuideSidebar({
+  mobileOpen,
+  onMobileOpenChange,
+}: {
+  mobileOpen: boolean
+  onMobileOpenChange: (open: boolean) => void
+}) {
   const pathname = usePathname()
   const t = useTranslations('guide-sidebar')
-  const [mobileOpen, setMobileOpen] = useState(false)
 
   return (
     <>
-      {/* Mobile toggle button */}
-      <button
-        type="button"
-        onClick={() => setMobileOpen(true)}
-        className="sm:hidden fixed bottom-4 right-4 z-40 p-3 rounded-full bg-accent text-white shadow-lg cursor-pointer"
-        aria-label="Open menu"
-      >
-        <Menu className="size-5" />
-      </button>
-
-      {/* Mobile overlay - starts below TopNav (top-16) */}
-      {mobileOpen && (
-        <div
-          className="sm:hidden fixed inset-0 top-16 z-30 bg-black/30"
-          onClick={() => setMobileOpen(false)}
-        />
-      )}
-
       {/* Mobile drawer - starts below TopNav (top-16) */}
       <aside
         className={clsx(
@@ -131,7 +118,7 @@ export default function GuideSidebar() {
           <span className="font-semibold text-sm">{t('guide')}</span>
           <button
             type="button"
-            onClick={() => setMobileOpen(false)}
+            onClick={() => onMobileOpenChange(false)}
             className="p-1 rounded hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer"
             aria-label="Close menu"
           >
@@ -142,7 +129,7 @@ export default function GuideSidebar() {
       </aside>
 
       {/* Desktop sidebar */}
-      <aside className="hidden sm:block w-56 shrink-0 overflow-y-auto sticky top-16 h-[calc(100vh-4rem)] border-r border-gray-200 dark:border-gray-700">
+      <aside className="hidden sm:block w-56 shrink-0 overflow-y-auto sticky top-16 h-[calc(100vh-4rem-28px)] border-r border-gray-200 dark:border-gray-700">
         <SidebarContent pathname={pathname} />
       </aside>
     </>
