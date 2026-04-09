@@ -6,11 +6,11 @@ import { useTranslations } from 'next-intl'
 import { ChevronDown, X } from 'lucide-react'
 import clsx from 'clsx'
 import AppLink from '@/components/app/AppLink'
-import type { NavItem } from '@/config/guide'
+import type { NavItem, MessageKey } from '@/config/guide'
 import { docsConfig } from '@/config/guide'
-import type { Messages } from 'next-intl'
+import { useSidebar } from '@/components/layout/SidebarContext'
 
-type SidebarTranslate = (key: keyof Messages['guide-sidebar']) => string
+type SidebarTranslate = (key: MessageKey) => string
 
 function isItemActive(item: NavItem, pathname: string): boolean {
   if (item.href && pathname === item.href) return true
@@ -49,14 +49,14 @@ function NavGroup({
   item: NavItem
   pathname: string
 }) {
-  const t = useTranslations('guide-sidebar')
+  const t = useTranslations()
   const hasChildren = item.items && item.items.length > 0
   const isActive = isItemActive(item, pathname)
   const [open, setOpen] = useState(isActive)
   const toggle = useCallback(() => setOpen((prev) => !prev), [])
 
   if (!hasChildren) {
-    return <NavItemLink item={item} pathname={pathname} t={t} />
+    return <NavItemLink item={item} pathname={pathname} t={t as unknown as SidebarTranslate} />
   }
 
   return (
@@ -81,7 +81,7 @@ function NavGroup({
       {open && (
         <div className="ml-2 pl-2 border-l border-gray-200 dark:border-gray-700 mt-1 space-y-0.5">
           {item.items!.map((child) => (
-            <NavItemLink key={child.titleKey} item={child} pathname={pathname} t={t} />
+            <NavItemLink key={child.titleKey} item={child} pathname={pathname} t={t as unknown as SidebarTranslate} />
           ))}
         </div>
       )}
@@ -99,15 +99,10 @@ function SidebarContent({ pathname }: { pathname: string; }) {
   )
 }
 
-export default function GuideSidebar({
-  mobileOpen,
-  onMobileOpenChange,
-}: {
-  mobileOpen: boolean
-  onMobileOpenChange: (open: boolean) => void
-}) {
+export default function GuideSidebar() {
   const pathname = usePathname()
-  const t = useTranslations('guide-sidebar')
+  const t = useTranslations()
+  const { mobileOpen, setMobileOpen } = useSidebar()
 
   return (
     <>
@@ -119,17 +114,19 @@ export default function GuideSidebar({
         )}
       >
         <div className="flex items-center justify-between px-3 pt-3">
-          <span className="font-semibold text-sm">{t('guide')}</span>
+          <span className="font-semibold text-sm">{t('guide-sidebar.guide')}</span>
           <button
             type="button"
-            onClick={() => onMobileOpenChange(false)}
+            onClick={() => setMobileOpen(false)}
             className="p-1 rounded hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer"
             aria-label="Close menu"
           >
             <X className="size-4" />
           </button>
         </div>
-        <SidebarContent pathname={pathname} />
+        <SidebarContent
+          pathname={pathname}
+        />
       </aside>
 
       {/* Desktop sidebar */}
