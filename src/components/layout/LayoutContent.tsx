@@ -4,7 +4,7 @@ import { Menu } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { useSidebar } from '@/components/layout/SidebarContext'
 
-export default function GuideContent({
+export default function LayoutContent({
   children,
 }: {
   children: React.ReactNode

@@ -6,13 +6,12 @@ import { useTranslations } from 'next-intl'
 import { ChevronDown, X } from 'lucide-react'
 import clsx from 'clsx'
 import AppLink from '@/components/app/AppLink'
-import type { NavItem, MessageKey } from '@/config/guide'
-import { docsConfig } from '@/config/guide'
+import type { SidebarNavItem, MessageKey } from '@/config/sidebar'
 import { useSidebar } from '@/components/layout/SidebarContext'
 
 type SidebarTranslate = (key: MessageKey) => string
 
-function isItemActive(item: NavItem, pathname: string): boolean {
+function isItemActive(item: SidebarNavItem, pathname: string): boolean {
   if (item.href && pathname === item.href) return true
   if (item.items) return item.items.some((child) => isItemActive(child, pathname))
   return false
@@ -23,7 +22,7 @@ function NavItemLink({
   pathname,
   t,
 }: {
-  item: NavItem
+  item: SidebarNavItem
   pathname: string
   t: SidebarTranslate
 }) {
@@ -46,7 +45,7 @@ function NavGroup({
   item,
   pathname,
 }: {
-  item: NavItem
+  item: SidebarNavItem
   pathname: string
 }) {
   const t = useTranslations()
@@ -90,16 +89,17 @@ function NavGroup({
 }
 
 function SidebarContent({ pathname }: { pathname: string; }) {
+  const { items } = useSidebar()
   return (
     <nav className="space-y-1 py-4 px-2">
-      {docsConfig.map((item) => (
+      {items.map((item) => (
         <NavGroup key={item.titleKey} item={item} pathname={pathname} />
       ))}
     </nav>
   )
 }
 
-export default function GuideSidebar() {
+export default function LayoutSidebar() {
   const pathname = usePathname()
   const t = useTranslations()
   const { mobileOpen, setMobileOpen } = useSidebar()

@@ -1,7 +1,7 @@
 import * as ContentPage from '@/content/en/adding-editing/add-facts.mdx'
 import { Messages } from 'next-intl'
 
-export default async function Page(props:PageProps<'/guide/[[...slug]]'>) {
+export default async function Page(props: PageProps<'/guide/[[...slug]]'>) {
   const s = (await props.params).slug ?? []
   return (
     <article>

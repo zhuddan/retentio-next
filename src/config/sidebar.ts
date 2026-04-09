@@ -8,13 +8,13 @@ type NestedKeyOf<T, Prefix extends string = ''> = {
 
 export type MessageKey = NestedKeyOf<Messages>
 
-export interface NavItem {
+export interface SidebarNavItem {
   titleKey: MessageKey
   href?: string
-  items?: NavItem[]
+  items?: SidebarNavItem[]
 }
 
-export const docsConfig: NavItem[] = [
+export const guideSidebarConfig: SidebarNavItem[] = [
   {
     titleKey: 'guide-sidebar.guide',
     href: '/guide/index',

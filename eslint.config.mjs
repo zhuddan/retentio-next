@@ -158,6 +158,21 @@ export default defineConfig([
       // 2. 函数括号的换行规则：当参数内部有换行时，外部的括号也能保持一致
       '@stylistic/function-paren-newline': ['error', 'consistent'],
 
+
+
+      // 强制 TypeScript 类型注解的冒号前后空格规范
+      '@stylistic/type-annotation-spacing': ['error', {
+        before: false, // 冒号前不要空格
+        after: true, // 冒号后必须有空格
+        overrides: {
+          // 针对箭头函数的返回值类型，箭头前后都要有空格 =>
+          arrow: {
+            before: true,
+            after: true,
+          },
+        },
+      }],
+
     },
   },
   {

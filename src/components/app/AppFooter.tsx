@@ -3,8 +3,9 @@
 import { Link, Separator } from '@heroui/react'
 import { useTranslations } from 'next-intl'
 import { Layers } from 'lucide-react'
+import { APP_NAME } from '@/config'
 
-export default function Footer() {
+export default function AppFooter() {
   const t = useTranslations('footer')
   const year = new Date().getFullYear()
 
@@ -15,7 +16,7 @@ export default function Footer() {
           <div className="text-center md:text-left">
             <div className="flex items-center gap-2 justify-center md:justify-start mb-2">
               <Layers className="size-5" />
-              <span className="text-lg font-bold">Retentio</span>
+              <span className="text-lg font-bold">{APP_NAME}</span>
             </div>
             <p className="text-sm text-default-500">
               {t('tagline')}
