@@ -13,7 +13,7 @@ export default function GuideContent({
   const t = useTranslations('guide-sidebar')
 
   return (
-    <div className="flex-1 min-w-0">
+    <div className="flex-1 min-w-0 ">
       <button
         type="button"
         onClick={onOpenMenu}

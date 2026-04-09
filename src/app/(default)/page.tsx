@@ -64,11 +64,11 @@ export default function HomePage() {
   return (
     <div>
       {/* Hero Section */}
-      <section className="min-h-[80vh] flex items-center relative overflow-hidden rounded-2xl bg-gradient-to-br from-blue-50 via-indigo-50 to-blue-100 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 -mx-3.5 -mt-3.5 px-6 md:px-12">
-        <div className="absolute -top-48 -right-48 w-[500px] h-[500px] rounded-full bg-blue-500/10 dark:bg-blue-400/5 blur-3xl" />
+      <section className="py-14 flex items-center relative overflow-hidden rounded-2xl bg-linear-to-br from-blue-50 via-indigo-50 to-blue-100 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900  px-6 md:px-12">
+        <div className="absolute -top-48 -right-48  rounded-full bg-blue-500/10 dark:bg-blue-400/5 blur-3xl" />
         <div className="absolute -bottom-36 -left-36 w-96 h-96 rounded-full bg-purple-500/8 dark:bg-purple-400/5 blur-3xl" />
 
-        <div className="relative z-10 w-full grid grid-cols-1 md:grid-cols-2 gap-10 items-center py-16">
+        <div className="relative max-w-content mx-auto z-10 w-full grid grid-cols-1 md:grid-cols-2 gap-10 items-center py-16">
           <div className="animate-[fade-in-left_0.8s_ease-out_both]">
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight mb-6">
               {t('hero.title')}
@@ -99,7 +99,7 @@ export default function HomePage() {
           </div>
 
           <div className="flex justify-center animate-[fade-in-right_0.8s_0.2s_ease-out_both]">
-            <div className="w-full max-w-md aspect-4/3 rounded-2xl bg-gradient-to-br from-indigo-200 via-indigo-300 to-indigo-400 dark:from-indigo-900 dark:via-indigo-800 dark:to-indigo-700 flex flex-col items-center justify-center shadow-2xl">
+            <div className="w-full max-w-md aspect-4/3 rounded-2xl bg-linear-to-br from-indigo-200 via-indigo-300 to-indigo-400 dark:from-indigo-900 dark:via-indigo-800 dark:to-indigo-700 flex flex-col items-center justify-center shadow-2xl">
               <Layers className="size-16 text-indigo-700 dark:text-indigo-300" />
               <span className="mt-2 text-sm text-indigo-600/70 dark:text-indigo-300/70">
                 {t('hero.appPreview')}
@@ -110,7 +110,7 @@ export default function HomePage() {
       </section>
 
       {/* About Section */}
-      <section className="py-16 md:py-24">
+      <section className="py-16 md:py-24 max-w-content mx-auto">
         <AnimatedSection className="text-center max-w-3xl mx-auto">
           <h2 className="text-3xl md:text-4xl font-bold mb-4">{t('about.title')}</h2>
           <p className="text-gray-600 dark:text-gray-400 leading-relaxed text-lg">
@@ -120,7 +120,7 @@ export default function HomePage() {
       </section>
 
       {/* Features Section */}
-      <section id="features" className="py-16 md:py-24">
+      <section id="features" className="py-16 md:py-24 max-w-content mx-auto">
         <AnimatedSection className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold">{t('features.sectionTitle')}</h2>
         </AnimatedSection>
@@ -144,7 +144,7 @@ export default function HomePage() {
       </section>
 
       {/* How It Works Section */}
-      <section className="py-16 md:py-24">
+      <section className="py-16 md:py-24 max-w-content mx-auto">
         <AnimatedSection className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold">{t('howItWorks.sectionTitle')}</h2>
         </AnimatedSection>
@@ -152,7 +152,7 @@ export default function HomePage() {
           {steps.map((step, i) => (
             <AnimatedSection key={step.key} delay={i * 150}>
               <div className="text-center">
-                <div className={clsx('w-full aspect-video rounded-2xl mb-4 flex items-center justify-center bg-gradient-to-br', step.gradient)}>
+                <div className={clsx('w-full aspect-video rounded-2xl mb-4 flex items-center justify-center bg-linear-to-br', step.gradient)}>
                   <step.icon className="size-12 opacity-60" />
                 </div>
                 <h3 className="text-xl font-semibold mb-2">

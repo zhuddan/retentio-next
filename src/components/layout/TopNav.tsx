@@ -9,7 +9,7 @@ export default function TopNav() {
   const { navMenu } = useAppNavMenu()
   return (
     <header className="shadow dark:border-b dark:border-gray-700 h-16 ">
-      <div className="max-w-5xl mx-auto flex items-center h-full px-3.5">
+      <div className="max-w-content mx-auto flex items-center h-full px-3.5">
         <div className="flex-1 flex justify-start gap-4">
           <AppLogo />
           <ul className="flex gap-2 items-center">

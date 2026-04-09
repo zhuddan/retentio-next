@@ -18,7 +18,11 @@ function isItemActive(item: NavItem, pathname: string): boolean {
   return false
 }
 
-function NavItemLink({ item, pathname, t }: {
+function NavItemLink({
+  item,
+  pathname,
+  t,
+}: {
   item: NavItem
   pathname: string
   t: SidebarTranslate
@@ -39,7 +43,8 @@ function NavItemLink({ item, pathname, t }: {
 }
 
 function NavGroup({
-  item, pathname,
+  item,
+  pathname,
 }: {
   item: NavItem
   pathname: string
@@ -48,7 +53,6 @@ function NavGroup({
   const hasChildren = item.items && item.items.length > 0
   const isActive = isItemActive(item, pathname)
   const [open, setOpen] = useState(isActive)
-
   const toggle = useCallback(() => setOpen((prev) => !prev), [])
 
   if (!hasChildren) {
@@ -110,7 +114,7 @@ export default function GuideSidebar({
       {/* Mobile drawer - starts below TopNav (top-16) */}
       <aside
         className={clsx(
-          'sm:hidden fixed top-16 bottom-0 left-0 z-40 w-64 bg-white dark:bg-gray-900 shadow-lg overflow-y-auto transition-transform duration-300',
+          'sm:hidden fixed top-16.25 bottom-0 left-0 z-40 w-64 bg-white dark:bg-gray-900 shadow-lg overflow-y-auto transition-transform duration-300',
           mobileOpen ? 'translate-x-0' : '-translate-x-full',
         )}
       >
@@ -129,8 +133,12 @@ export default function GuideSidebar({
       </aside>
 
       {/* Desktop sidebar */}
-      <aside className="hidden sm:block w-56 shrink-0 overflow-y-auto sticky top-16 max-h-[calc(100vh-4rem)] self-start border-r border-gray-200 dark:border-gray-700">
-        <SidebarContent pathname={pathname} />
+      <aside
+        className="hidden sm:block w-56 shrink-0 overflow-y-auto sticky top-0 h-[calc(100vh-4rem)] self-start border-r border-gray-200 dark:border-gray-700"
+      >
+        <SidebarContent
+          pathname={pathname}
+        />
       </aside>
     </>
   )

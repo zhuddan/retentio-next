@@ -14,6 +14,7 @@
 
 @theme inline {
   --accent: #2563eb;
+  --container-content: 75rem;
 }
 
 :root.dark {
