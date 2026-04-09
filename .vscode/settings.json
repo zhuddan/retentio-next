@@ -33,7 +33,7 @@
   },
   "tailwindCSS.hovers": true,
   "tailwindCSS.showPixelEquivalents": true,
-  "tailwindCSS.experimental.configFile": "../src/app/globals.css",
+  "tailwindCSS.experimental.configFile": "./src/app/globals.css",
   "tailwindCSS.experimental.classRegex": [
     [
       "([\"'`][^\"'`]*.*?[\"'`])",
@@ -42,5 +42,8 @@
   ],
   "cSpell.words": [
     "Retentio"
-  ]
+  ],
+  "editor.quickSuggestions": {
+    "strings": "on"
+  }
 }
