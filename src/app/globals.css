@@ -78,5 +78,5 @@ body {
 .markdown-body h4,
 .markdown-body h5,
 .markdown-body h6 {
-  scroll-margin-top: 5rem; /* 让滚动定位往下偏移一点 */
+  scroll-margin-top: 24px; /* 让滚动定位往下偏移一点 */
 }

@@ -8,6 +8,6 @@ export const locales = [
   },
   {
     name: '中文',
-    value: 'zh',
+    value: 'zh-CN',
   },
 ] satisfies { name: string; value: Locale }[]
