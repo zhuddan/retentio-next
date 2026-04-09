@@ -17,7 +17,7 @@ export interface SidebarNavItem {
 export const guideSidebarConfig: SidebarNavItem[] = [
   {
     titleKey: 'guide-sidebar.guide',
-    href: '/guide/index',
+    href: '/guide',
   },
   {
     titleKey: 'guide-sidebar.background',

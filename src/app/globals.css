@@ -46,3 +46,39 @@ body {
   from { opacity: 0; }
   to { opacity: 1; }
 }
+
+
+/* 开启全局平滑滚动体验更好 */
+html {
+  scroll-behavior: smooth;
+}
+
+/* 锚点链接的基础样式：默认透明，去掉下划线 */
+.anchor-link {
+  opacity: 0;
+  margin-left: 0.5em; /* 距离标题文字一点距离 */
+  text-decoration: none !important;
+  color: #3b82f6; /* Tailwind 的 blue-500，你可以换成你的主题色 */
+  transition: opacity 0.2s ease-in-out;
+}
+
+/* 鼠标悬浮在任意标题上时，显示内部的锚点链接 */
+.prose h1:hover .anchor-link,
+.prose h2:hover .anchor-link,
+.prose h3:hover .anchor-link,
+.prose h4:hover .anchor-link,
+.prose h5:hover .anchor-link,
+.prose h6:hover .anchor-link {
+  opacity: 1;
+}
+
+/* ★ 极其重要：防止锚点跳转被顶部导航栏遮挡 ★ */
+/* 假设你的顶部导航栏高度是 4rem (64px) */
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4,
+.prose h5,
+.prose h6 {
+  scroll-margin-top: 5rem; /* 让滚动定位往下偏移一点 */
+}

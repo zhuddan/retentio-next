@@ -10,6 +10,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <LayoutSidebar />
         <LayoutContent>
           {children}
+          1213
         </LayoutContent>
       </div>
     </SidebarProvider>

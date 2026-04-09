@@ -173,6 +173,9 @@ export default defineConfig([
         },
       }],
 
+
+      '@stylistic/space-in-parens': ['error', 'never'],
+
     },
   },
   {
