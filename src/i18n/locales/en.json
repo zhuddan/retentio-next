@@ -77,6 +77,10 @@
     "terms": "Terms",
     "contact": "Contact"
   },
+  "content": {
+    "previous": "Previous",
+    "next": "Next"
+  },
   "guide-sidebar": {
     "menu": "Menu",
     "guide": "Guide",
