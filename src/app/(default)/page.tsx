@@ -64,7 +64,7 @@ export default function HomePage() {
   return (
     <div>
       {/* Hero Section */}
-      <section className="py-14 flex items-center relative overflow-hidden rounded-2xl bg-linear-to-br from-blue-50 via-indigo-50 to-blue-100 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900  px-6 md:px-12">
+      <section className="flex items-center relative overflow-hidden  bg-linear-to-br from-blue-50 via-indigo-50 to-blue-100 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900  px-6 md:px-12">
         <div className="absolute -top-48 -right-48  rounded-full bg-blue-500/10 dark:bg-blue-400/5 blur-3xl" />
         <div className="absolute -bottom-36 -left-36 w-96 h-96 rounded-full bg-purple-500/8 dark:bg-purple-400/5 blur-3xl" />
 
@@ -110,9 +110,9 @@ export default function HomePage() {
       </section>
 
       {/* About Section */}
-      <section className="py-16 md:py-24 max-w-content mx-auto">
+      <section className="py-16 md:py-24 max-w-content px-4 md:px-2 mx-auto">
         <AnimatedSection className="text-center max-w-3xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">{t('about.title')}</h2>
+          <h2 className="text-3xl md:text-4xl font-bold mb-4 ">{t('about.title')}</h2>
           <p className="text-gray-600 dark:text-gray-400 leading-relaxed text-lg">
             {t('about.description')}
           </p>
@@ -120,7 +120,7 @@ export default function HomePage() {
       </section>
 
       {/* Features Section */}
-      <section id="features" className="py-16 md:py-24 max-w-content mx-auto">
+      <section id="features" className="py-16 md:py-24 max-w-content px-4 md:px-2 mx-auto">
         <AnimatedSection className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold">{t('features.sectionTitle')}</h2>
         </AnimatedSection>
@@ -144,7 +144,7 @@ export default function HomePage() {
       </section>
 
       {/* How It Works Section */}
-      <section className="py-16 md:py-24 max-w-content mx-auto">
+      <section className="py-16 md:py-24 max-w-content px-4 md:px-2 mx-auto">
         <AnimatedSection className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold">{t('howItWorks.sectionTitle')}</h2>
         </AnimatedSection>
@@ -178,7 +178,7 @@ export default function HomePage() {
 
       {/* CTA Section */}
       <section className="py-16 md:py-24">
-        <AnimatedSection className="text-center max-w-lg mx-auto">
+        <AnimatedSection className="text-center max-w-lg mx-auto px-4 md:px-2">
           <h2 className="text-3xl md:text-4xl font-bold mb-4">{t('cta.title')}</h2>
           <p className="text-gray-600 dark:text-gray-400 leading-relaxed mb-8">
             {t('cta.subtitle')}
