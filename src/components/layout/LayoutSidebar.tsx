@@ -131,7 +131,7 @@ export default function LayoutSidebar() {
 
       {/* Desktop sidebar */}
       <aside
-        className="hidden sm:block w-56 shrink-0 overflow-y-auto sticky top-0 h-screen self-start border-r border-gray-200 dark:border-gray-700"
+        className="hidden sm:block w-56 shrink-0 overflow-y-auto sticky top-16.25 h-screen self-start border-r border-gray-200 dark:border-gray-700"
       >
         <SidebarContent
           pathname={pathname}

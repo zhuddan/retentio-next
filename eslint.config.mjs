@@ -176,6 +176,16 @@ export default defineConfig([
 
       '@stylistic/space-in-parens': ['error', 'never'],
 
+      // 控制 JSX 标签内前后的空格
+      '@stylistic/jsx-tag-spacing': ['error', {
+        closingSlash: 'never', // </ div> 这种闭合标签的斜杠前不要空格
+        beforeSelfClosing: 'always', // <div /> 这种自闭合标签的 /> 前必须有空格
+        afterOpening: 'never', // < div> 开始标签的 < 后面不要空格
+        beforeClosing: 'never', // <div > 开始标签的 > 前面不要空格
+      }],
+
+      // 强制逗号后面必须有空格，前面不能有空格
+      '@stylistic/comma-spacing': ['error', { before: false, after: true }],
     },
   },
   {

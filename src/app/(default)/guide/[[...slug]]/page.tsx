@@ -1,3 +1,4 @@
+import AnchorScroll from '@/components/MDX/AnchorScroll'
 import MDXPage from '@/components/MDX/MDXPage'
 import GuideLocaleFallbackNotice from '@/components/guide/GuideLocaleFallbackNotice'
 import { APP_DESC, APP_NAME } from '@/config'
@@ -5,6 +6,7 @@ import type { Locale } from '@/lib/locale'
 import { getLocale } from '@/lib/locale'
 import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import GuidePage from '@/components/guide/GuidePage'
 
 const DEFAULT_LOCALE: Locale = 'en'
 
@@ -78,10 +80,13 @@ export default async function Page(props: PageProps<'/guide/[[...slug]]'>) {
   const Context = resolvedDoc.doc.default
 
   return (
-    <MDXPage>
-      {resolvedDoc.isFallback && <GuideLocaleFallbackNotice />}
-      <Context />
-    </MDXPage>
+    <GuidePage>
+      <MDXPage>
+        <AnchorScroll />
+        {resolvedDoc.isFallback && <GuideLocaleFallbackNotice />}
+        <Context />
+      </MDXPage>
+    </GuidePage>
   )
 }
 

@@ -8,7 +8,9 @@ import { AppButtonLink } from '../app/AppButtonLink'
 export default function TopNav() {
   const { navMenu } = useAppNavMenu()
   return (
-    <header className="shadow dark:border-b dark:border-gray-700 h-16 ">
+    <header
+      className="shadow z-10 dark:border-b bg-background dark:border-gray-700 h-16 sticky top-0"
+    >
       <div className="max-w-content mx-auto flex items-center h-full px-3.5">
         <div className="flex-1 flex justify-start gap-4">
           <AppLogo />

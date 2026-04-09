@@ -35,7 +35,9 @@ export function SidebarProvider({
         items,
       }}
     >
-      {children}
+      <div className="flex max-w-content mx-auto flex-1">
+        {children}
+      </div>
     </SidebarContext.Provider>
   )
 }
