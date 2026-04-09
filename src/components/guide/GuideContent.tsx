@@ -74,6 +74,7 @@ export default function GuideContent({
                 href={nextItem.href!}
                 className={clsx(
                   'flex items-center w-full px-4 md:px-5 py-6 border-2 border-transparent rounded-lg gap-x-4 md:gap-x-6 hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-400 md:flex-row-reverse md:justify-self-end md:text-end',
+                  !previousItem && 'md:col-start-2',
                 )}
               >
                 <ChevronDown className="size-5 -rotate-90 shrink-0" />
