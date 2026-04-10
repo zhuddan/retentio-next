@@ -6,10 +6,9 @@ import { useTranslations } from 'next-intl'
 import { ChevronDown, X } from 'lucide-react'
 import clsx from 'clsx'
 import AppLink from '@/components/app/AppLink'
-import type { SidebarNavItem, MessageKey } from '@/config/sidebar'
+import type { SidebarNavItem } from '@/config/sidebar'
 import { useSidebar } from '@/components/layout/SidebarContext'
 
-type SidebarTranslate = (key: MessageKey) => string
 
 function isItemActive(item: SidebarNavItem, pathname: string): boolean {
   if (item.href && pathname === item.href) return true
@@ -19,13 +18,11 @@ function isItemActive(item: SidebarNavItem, pathname: string): boolean {
 
 function NavItemLink({
   item,
-  pathname,
-  t,
 }: {
   item: SidebarNavItem
-  pathname: string
-  t: SidebarTranslate
 }) {
+  const pathname = usePathname()
+  const t = useTranslations()
   const active = item.href === pathname
   return (
     <AppLink
@@ -43,19 +40,18 @@ function NavItemLink({
 
 function NavGroup({
   item,
-  pathname,
 }: {
   item: SidebarNavItem
-  pathname: string
 }) {
   const t = useTranslations()
+  const pathname = usePathname()
   const hasChildren = item.items && item.items.length > 0
   const isActive = isItemActive(item, pathname)
   const [open, setOpen] = useState(isActive)
   const toggle = useCallback(() => setOpen((prev) => !prev), [])
 
   if (!hasChildren) {
-    return <NavItemLink item={item} pathname={pathname} t={t as unknown as SidebarTranslate} />
+    return <NavItemLink item={item} />
   }
 
   return (
@@ -80,7 +76,7 @@ function NavGroup({
       {open && (
         <div className="ml-2 pl-2 border-l border-gray-200 dark:border-gray-700 mt-1 space-y-0.5">
           {item.items!.map((child) => (
-            <NavItemLink key={child.titleKey} item={child} pathname={pathname} t={t as unknown as SidebarTranslate} />
+            <NavItemLink key={child.titleKey} item={child} />
           ))}
         </div>
       )}
@@ -88,19 +84,18 @@ function NavGroup({
   )
 }
 
-function SidebarContent({ pathname }: { pathname: string; }) {
+function SidebarContent() {
   const { items } = useSidebar()
   return (
     <nav className="space-y-1 py-4 px-2">
       {items.map((item) => (
-        <NavGroup key={item.titleKey} item={item} pathname={pathname} />
+        <NavGroup key={item.titleKey} item={item} />
       ))}
     </nav>
   )
 }
 
 export default function LayoutSidebar() {
-  const pathname = usePathname()
   const t = useTranslations()
   const { mobileOpen, setMobileOpen } = useSidebar()
 
@@ -124,18 +119,14 @@ export default function LayoutSidebar() {
             <X className="size-4" />
           </button>
         </div>
-        <SidebarContent
-          pathname={pathname}
-        />
+        <SidebarContent />
       </aside>
 
       {/* Desktop sidebar */}
       <aside
-        className="hidden sm:block w-56 shrink-0 overflow-y-auto sticky top-0 h-[calc(100vh-64px)] self-start border-r bottom-0 border-gray-200 dark:border-gray-700"
+        className="hidden sm:block w-56 shrink-0 overflow-y-auto sticky top-16 h-[calc(100vh-64px)] self-start border-r bottom-0 border-gray-200 dark:border-gray-700"
       >
-        <SidebarContent
-          pathname={pathname}
-        />
+        <SidebarContent />
       </aside>
     </>
   )

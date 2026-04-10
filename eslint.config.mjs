@@ -186,6 +186,13 @@ export default defineConfig([
 
       // 强制逗号后面必须有空格，前面不能有空格
       '@stylistic/comma-spacing': ['error', { before: false, after: true }],
+
+
+      // 强制没有子节点的组件或 HTML 标签自动转换为自闭合标签
+      'react/self-closing-comp': ['error', {
+        component: true,
+        html: false,
+      }],
     },
   },
   {

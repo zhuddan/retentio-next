@@ -7,6 +7,9 @@ import { getLocale } from '@/lib/locale'
 import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import GuidePage from '@/components/guide/GuidePage'
+import Footer from '@/components/layout/Footer'
+import { Suspense } from 'react'
+import { createPortal } from 'react-dom'
 
 const DEFAULT_LOCALE: Locale = 'en'
 
@@ -87,6 +90,7 @@ export default async function Page(props: PageProps<'/guide/[[...slug]]'>) {
         <Context />
       </MDXPage>
     </GuidePage>
+
   )
 }
 

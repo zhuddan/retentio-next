@@ -7,11 +7,13 @@ import ClientOnly from '../app/ClientOnly'
 export function MDXPageClient({ children }: { children?: React.ReactNode }) {
   const { resolvedTheme } = useTheme()
   return (
-    <article
-      className={clsx('markdown-body w-full py-12 px-4', resolvedTheme)}
-    >
-      {children}
-    </article>
+    <>
+      <article
+        className={clsx('markdown-body w-full py-12 px-4', resolvedTheme)}
+      >
+        {children}
+      </article>
+    </>
   )
 }
 

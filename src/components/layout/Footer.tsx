@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl'
 import { Layers } from 'lucide-react'
 import { APP_NAME } from '@/config'
 
-export default function AppFooter() {
+export default function Footer() {
   const t = useTranslations('footer')
   const year = new Date().getFullYear()
 
