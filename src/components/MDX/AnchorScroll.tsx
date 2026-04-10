@@ -3,22 +3,20 @@ import { useEffect } from 'react'
 
 export default function AnchorScroll() {
   useEffect(() => {
-    // 获取 URL 中的 hash，例如 "#add-facts"
     const hash = window.location.hash
+    if (!hash) return
 
-    if (hash) {
-      // 使用 setTimeout 是核心关键！
-      // 它能确保 React 已经完成了水合，并且 MDX 内容（特别是长文本）已经渲染在页面上
-      const timer = setTimeout(() => {
-        const element = document.querySelector(hash)
-        if (element) {
-          // 精准滚动到该元素
-          element.scrollIntoView({ behavior: 'instant' })
-        }
-      }, 1500) // 150ms 通常足够让布局稳定，如果页面图片极多，可以适当调大
+    // MDX 内容现在在 SSR HTML 中，浏览器原生 hash 滚动通常已经生效。
+    // 这里作为补偿：等一帧让布局稳定后再尝试一次滚动，
+    // 处理图片加载等导致的布局偏移。
+    const raf = requestAnimationFrame(() => {
+      const element = document.querySelector(hash)
+      if (element) {
+        element.scrollIntoView({ behavior: 'instant' })
+      }
+    })
 
-      return () => clearTimeout(timer)
-    }
+    return () => cancelAnimationFrame(raf)
   }, [])
 
   return null

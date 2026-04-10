@@ -1113,270 +1113,270 @@
 
 
 /* =========================================
-   Dark Mode Overrides (.markdown-body.dark)
+   Dark Mode Overrides (.dark .markdown-body)
    ========================================= */
-.markdown-body.dark {
+.dark .markdown-body {
   color-scheme: dark;
   color: #f0f6fc;
   background-color: #0d1117;
 }
 
-.markdown-body.dark a {
+.dark .markdown-body a {
   color: #4493f8;
 }
 
-.markdown-body.dark h1 {
+.dark .markdown-body h1 {
   border-bottom: 1px solid #3d444db3;
 }
 
-.markdown-body.dark mark {
+.dark .markdown-body mark {
   background-color: #bb800926;
   color: #f0f6fc;
 }
 
-.markdown-body.dark hr {
+.dark .markdown-body hr {
   border-bottom: 1px solid #3d444db3;
   background-color: #3d444d;
 }
 
-.markdown-body.dark ::placeholder {
+.dark .markdown-body ::placeholder {
   color: #9198a1;
 }
 
-.markdown-body.dark kbd {
+.dark .markdown-body kbd {
   color: #f0f6fc;
   background-color: #151b23;
 }
 
-.markdown-body.dark h2 {
+.dark .markdown-body h2 {
   border-bottom: 1px solid #3d444db3;
 }
 
-.markdown-body.dark h6 {
+.dark .markdown-body h6 {
   color: #9198a1;
 }
 
-.markdown-body.dark blockquote {
+.dark .markdown-body blockquote {
   color: #9198a1;
   border-left: .25em solid #3d444d;
 }
 
-.markdown-body.dark table th,
-.markdown-body.dark table td {
+.dark .markdown-body table th,
+.dark .markdown-body table td {
   border: 1px solid #3d444d;
 }
 
-.markdown-body.dark table tr {
+.dark .markdown-body table tr {
   background-color: #0d1117;
   border-top: 1px solid #3d444db3;
 }
 
-.markdown-body.dark table tr:nth-child(2n) {
+.dark .markdown-body table tr:nth-child(2n) {
   background-color: #151b23;
 }
 
-.markdown-body.dark span.frame>span {
+.dark .markdown-body span.frame>span {
   border: 1px solid #3d444d;
 }
 
-.markdown-body.dark span.frame span span {
+.dark .markdown-body span.frame span span {
   color: #f0f6fc;
 }
 
-.markdown-body.dark code,
-.markdown-body.dark tt {
+.dark .markdown-body code,
+.dark .markdown-body tt {
   background-color: #656c7633;
 }
 
-.markdown-body.dark .highlight pre,
-.markdown-body.dark pre {
+.dark .markdown-body .highlight pre,
+.dark .markdown-body pre {
   color: #f0f6fc;
   background-color: #151b23;
 }
 
-.markdown-body.dark .csv-data .blob-num {
+.dark .markdown-body .csv-data .blob-num {
   background: #0d1117;
 }
 
-.markdown-body.dark .csv-data th {
+.dark .markdown-body .csv-data th {
   background: #151b23;
 }
 
-.markdown-body.dark .footnotes {
+.dark .markdown-body .footnotes {
   color: #9198a1;
   border-top: 1px solid #3d444d;
 }
 
-.markdown-body.dark .footnotes li:target::before {
+.dark .markdown-body .footnotes li:target::before {
   border: 2px solid #1f6feb;
 }
 
-.markdown-body.dark .footnotes li:target {
+.dark .markdown-body .footnotes li:target {
   color: #f0f6fc;
 }
 
-.markdown-body.dark .pl-c {
+.dark .markdown-body .pl-c {
   color: #9198a1;
 }
 
-.markdown-body.dark .pl-c1,
-.markdown-body.dark .pl-s .pl-v {
+.dark .markdown-body .pl-c1,
+.dark .markdown-body .pl-s .pl-v {
   color: #79c0ff;
 }
 
-.markdown-body.dark .pl-e,
-.markdown-body.dark .pl-en {
+.dark .markdown-body .pl-e,
+.dark .markdown-body .pl-en {
   color: #d2a8ff;
 }
 
-.markdown-body.dark .pl-smi,
-.markdown-body.dark .pl-s .pl-s1 {
+.dark .markdown-body .pl-smi,
+.dark .markdown-body .pl-s .pl-s1 {
   color: #f0f6fc;
 }
 
-.markdown-body.dark .pl-ent {
+.dark .markdown-body .pl-ent {
   color: #7ee787;
 }
 
-.markdown-body.dark .pl-k {
+.dark .markdown-body .pl-k {
   color: #ff7b72;
 }
 
-.markdown-body.dark .pl-s,
-.markdown-body.dark .pl-pds,
-.markdown-body.dark .pl-s .pl-pse .pl-s1,
-.markdown-body.dark .pl-sr,
-.markdown-body.dark .pl-sr .pl-cce,
-.markdown-body.dark .pl-sr .pl-sre,
-.markdown-body.dark .pl-sr .pl-sra {
+.dark .markdown-body .pl-s,
+.dark .markdown-body .pl-pds,
+.dark .markdown-body .pl-s .pl-pse .pl-s1,
+.dark .markdown-body .pl-sr,
+.dark .markdown-body .pl-sr .pl-cce,
+.dark .markdown-body .pl-sr .pl-sre,
+.dark .markdown-body .pl-sr .pl-sra {
   color: #a5d6ff;
 }
 
-.markdown-body.dark .pl-v,
-.markdown-body.dark .pl-smw {
+.dark .markdown-body .pl-v,
+.dark .markdown-body .pl-smw {
   color: #ffa657;
 }
 
-.markdown-body.dark .pl-bu {
+.dark .markdown-body .pl-bu {
   color: #f85149;
 }
 
-.markdown-body.dark .pl-c2 {
+.dark .markdown-body .pl-c2 {
   color: #f0f6fc;
   background-color: #b62324;
 }
 
-.markdown-body.dark .pl-sr .pl-cce {
+.dark .markdown-body .pl-sr .pl-cce {
   color: #7ee787;
 }
 
-.markdown-body.dark .pl-ml {
+.dark .markdown-body .pl-ml {
   color: #f2cc60;
 }
 
-.markdown-body.dark .pl-mh,
-.markdown-body.dark .pl-mh .pl-en,
-.markdown-body.dark .pl-ms {
+.dark .markdown-body .pl-mh,
+.dark .markdown-body .pl-mh .pl-en,
+.dark .markdown-body .pl-ms {
   color: #1f6feb;
 }
 
-.markdown-body.dark .pl-mi {
+.dark .markdown-body .pl-mi {
   color: #f0f6fc;
 }
 
-.markdown-body.dark .pl-mb {
+.dark .markdown-body .pl-mb {
   color: #f0f6fc;
 }
 
-.markdown-body.dark .pl-md {
+.dark .markdown-body .pl-md {
   color: #ffdcd7;
   background-color: #67060c;
 }
 
-.markdown-body.dark .pl-mi1 {
+.dark .markdown-body .pl-mi1 {
   color: #aff5b4;
   background-color: #033a16;
 }
 
-.markdown-body.dark .pl-mc {
+.dark .markdown-body .pl-mc {
   color: #ffdfb6;
   background-color: #5a1e02;
 }
 
-.markdown-body.dark .pl-mi2 {
+.dark .markdown-body .pl-mi2 {
   color: #f0f6fc;
   background-color: #1158c7;
 }
 
-.markdown-body.dark .pl-mdr {
+.dark .markdown-body .pl-mdr {
   color: #d2a8ff;
 }
 
-.markdown-body.dark .pl-ba {
+.dark .markdown-body .pl-ba {
   color: #9198a1;
 }
 
-.markdown-body.dark .pl-sg {
+.dark .markdown-body .pl-sg {
   color: #3d444d;
 }
 
-.markdown-body.dark .pl-corl {
+.dark .markdown-body .pl-corl {
   color: #a5d6ff;
 }
 
-.markdown-body.dark .absent {
+.dark .markdown-body .absent {
   color: #f85149;
 }
 
-.markdown-body.dark h1 .octicon-link,
-.markdown-body.dark h2 .octicon-link,
-.markdown-body.dark h3 .octicon-link,
-.markdown-body.dark h4 .octicon-link,
-.markdown-body.dark h5 .octicon-link,
-.markdown-body.dark h6 .octicon-link {
+.dark .markdown-body h1 .octicon-link,
+.dark .markdown-body h2 .octicon-link,
+.dark .markdown-body h3 .octicon-link,
+.dark .markdown-body h4 .octicon-link,
+.dark .markdown-body h5 .octicon-link,
+.dark .markdown-body h6 .octicon-link {
   color: #f0f6fc;
 }
 
-.markdown-body.dark .markdown-alert {
+.dark .markdown-body .markdown-alert {
   border-left: .25em solid #3d444d;
 }
 
-.markdown-body.dark .markdown-alert.markdown-alert-note {
+.dark .markdown-body .markdown-alert.markdown-alert-note {
   border-left-color: #1f6feb;
 }
 
-.markdown-body.dark .markdown-alert.markdown-alert-note .markdown-alert-title {
+.dark .markdown-body .markdown-alert.markdown-alert-note .markdown-alert-title {
   color: #4493f8;
 }
 
-.markdown-body.dark .markdown-alert.markdown-alert-important {
+.dark .markdown-body .markdown-alert.markdown-alert-important {
   border-left-color: #8957e5;
 }
 
-.markdown-body.dark .markdown-alert.markdown-alert-important .markdown-alert-title {
+.dark .markdown-body .markdown-alert.markdown-alert-important .markdown-alert-title {
   color: #ab7df8;
 }
 
-.markdown-body.dark .markdown-alert.markdown-alert-warning {
+.dark .markdown-body .markdown-alert.markdown-alert-warning {
   border-left-color: #9e6a03;
 }
 
-.markdown-body.dark .markdown-alert.markdown-alert-warning .markdown-alert-title {
+.dark .markdown-body .markdown-alert.markdown-alert-warning .markdown-alert-title {
   color: #d29922;
 }
 
-.markdown-body.dark .markdown-alert.markdown-alert-tip {
+.dark .markdown-body .markdown-alert.markdown-alert-tip {
   border-left-color: #238636;
 }
 
-.markdown-body.dark .markdown-alert.markdown-alert-tip .markdown-alert-title {
+.dark .markdown-body .markdown-alert.markdown-alert-tip .markdown-alert-title {
   color: #3fb950;
 }
 
-.markdown-body.dark .markdown-alert.markdown-alert-caution {
+.dark .markdown-body .markdown-alert.markdown-alert-caution {
   border-left-color: #da3633;
 }
 
-.markdown-body.dark .markdown-alert.markdown-alert-caution .markdown-alert-title {
+.dark .markdown-body .markdown-alert.markdown-alert-caution .markdown-alert-title {
   color: #f85149;
 }
