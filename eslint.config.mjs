@@ -162,7 +162,7 @@ export default defineConfig([
 
 
       // 强制 TypeScript 类型注解的冒号前后空格规范
-      '@stylistic/overrides.arrow': ['error', {
+      '@stylistic/type-annotation-spacing': ['error', {
         before: false, // 冒号前不要空格
         after: true, // 冒号后必须有空格
         overrides: {
