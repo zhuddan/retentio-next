@@ -1,7 +1,7 @@
 'use client'
 import { useEffect } from 'react'
 
-export default function AnchorScroll() {
+export default function useAnchorScroll() {
   useEffect(() => {
     const hash = window.location.hash
     if (!hash) return

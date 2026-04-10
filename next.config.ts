@@ -21,25 +21,6 @@ const withMDX = createMDX({
       'remark-frontmatter',
       ['remark-mdx-frontmatter'],
     ],
-    rehypePlugins: [
-      'rehype-slug', // 1. 先生成 ID
-      [
-        'rehype-autolink-headings', // 2. 再根据 ID 生成锚点链接
-        {
-          behavior: 'append', // 在标题末尾追加链接 (React 文档也是在末尾)
-          properties: {
-            className: ['anchor-link'], // 给 <a> 标签加个类名，方便我们写 CSS 样式
-            'aria-label': 'Link to section',
-          },
-          content: {
-            type: 'element',
-            tagName: 'span',
-            properties: { className: ['anchor-icon'] },
-            children: [{ type: 'text', value: '#' }], // 显示的符号是 #
-          },
-        },
-      ],
-    ],
   },
 })
 
