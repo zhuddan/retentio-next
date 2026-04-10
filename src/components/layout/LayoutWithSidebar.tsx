@@ -1,7 +1,7 @@
 import { SidebarNavItem } from '@/config/sidebar'
 import Sidebar from '@/components/layout/Sidebar'
 import { SidebarProvider } from '@/components/layout/SidebarContext'
-import ContentWidthSidebar from './ContentWidthSidebar'
+import MainContent from '@/components/layout/MainContent'
 
 export default function LayoutWithSidebar({
   children,
@@ -13,9 +13,9 @@ export default function LayoutWithSidebar({
   return (
     <SidebarProvider items={sidebarMenus}>
       <Sidebar />
-      <ContentWidthSidebar>
+      <MainContent>
         {children}
-      </ContentWidthSidebar>
+      </MainContent>
     </SidebarProvider>
   )
 }

@@ -20,7 +20,7 @@ export default function LocaleSwitcher() {
 
   const currentLocale = useMemo(()=>{
     return (new Set([locale])) as unknown as Selection
-  },[locale])
+  }, [locale])
 
   return (
     <Dropdown>
@@ -29,7 +29,7 @@ export default function LocaleSwitcher() {
         variant="ghost"
         isIconOnly
       >
-        <Languages/>
+        <Languages />
       </Button>
       <Dropdown.Popover className="">
         <Dropdown.Menu
@@ -47,7 +47,7 @@ export default function LocaleSwitcher() {
                   key={item.value}
                 >
                   <Dropdown.ItemIndicator>
-                    {({ isSelected }) => (isSelected ? <Check className="text-primary"/> : null)}
+                    {({ isSelected }) => (isSelected ? <Check className="text-primary" /> : null)}
                   </Dropdown.ItemIndicator>
                   <Label className={clsx(locale === item.value ? 'text-primary' : '')}>{item.name}</Label>
                 </Dropdown.Item>

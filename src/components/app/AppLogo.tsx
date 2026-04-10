@@ -1,5 +1,5 @@
 import clsx from 'clsx'
-import AppLink from './AppLink'
+import AppLink from '@/components/app/AppLink'
 import { APP_NAME } from '@/config'
 
 interface AppLogoProps {
@@ -14,7 +14,7 @@ export default function AppLogo({
   return (
     <AppLink
       href={'/'}
-      className={clsx('flex items-center text-accent gap-2',className)}
+      className={clsx('flex items-center text-accent gap-2', className)}
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"

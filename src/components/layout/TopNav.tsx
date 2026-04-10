@@ -1,9 +1,9 @@
 'use client'
-import LocaleSwitcher from './LocaleSwitcher'
-import ThemeSwitcher from './ThemeButton'
-import AppLogo from '../app/AppLogo'
+import LocaleSwitcher from '@/components/layout/LocaleSwitcher'
+import ThemeButton from '@/components/layout/ThemeButton'
+import AppLogo from '@/components/app/AppLogo'
 import useAppNavMenu from '@/hooks/useAppNavMenu'
-import { AppButtonLink } from '../app/AppButtonLink'
+import { AppButtonLink } from '@/components/app/AppButtonLink'
 
 export default function TopNav() {
   const { navMenu } = useAppNavMenu()
@@ -30,7 +30,7 @@ export default function TopNav() {
         </div>
         <div className="flex-1 flex justify-end gap-2">
           <LocaleSwitcher />
-          <ThemeSwitcher />
+          <ThemeButton />
         </div>
       </div>
     </header>

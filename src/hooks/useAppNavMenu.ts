@@ -25,7 +25,7 @@ export default function useAppNavMenu() {
         isActive: pathname.startsWith('/dashboard'),
       },
     ] satisfies IAppNavMenu[]
-  },[t, pathname])
+  }, [t, pathname])
 
   return {
     navMenu,

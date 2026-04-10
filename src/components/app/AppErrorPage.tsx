@@ -2,7 +2,7 @@
 import { LucideRefreshCcw } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useEffect } from 'react'
-import AppLink from './AppLink'
+import AppLink from '@/components/app/AppLink'
 import { useTranslations } from 'next-intl'
 
 export default function ErrorPage({

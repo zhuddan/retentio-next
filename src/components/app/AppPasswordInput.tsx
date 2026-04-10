@@ -1,8 +1,8 @@
 'use client'
-import type { AppInputProps } from './AppInput'
+import type { AppInputProps } from '@/components/app/AppInput'
 import { Eye, EyeOff } from 'lucide-react'
 import { useCallback, useMemo, useState } from 'react'
-import AppInput from './AppInput'
+import AppInput from '@/components/app/AppInput'
 
 export interface AppPasswordInputProps extends AppInputProps {
 

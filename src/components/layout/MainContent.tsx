@@ -3,9 +3,9 @@
 import { Menu } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { useSidebar } from '@/components/layout/SidebarContext'
-import NavigationLink from './NavigationLink'
+import DocNavigation from '@/components/layout/DocNavigation'
 
-export default function ContentWidthSidebar({
+export default function MainContent({
   children,
   isNavVisible = true,
 }: {
@@ -27,9 +27,8 @@ export default function ContentWidthSidebar({
       </button>
       <div className="p-4">
         {children}
-
         {
-          isNavVisible === true && <NavigationLink />
+          isNavVisible === true && <DocNavigation />
         }
       </div>
     </div>

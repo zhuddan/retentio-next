@@ -9,7 +9,7 @@ import clsx from 'clsx'
 import { normalizePath } from '@/utils/string'
 
 
-export default function NavigationLink(){
+export default function DocNavigation(){
   const t = useTranslations()
   const pathname = usePathname()
   const { flattenItems: allItems } = useSidebar()

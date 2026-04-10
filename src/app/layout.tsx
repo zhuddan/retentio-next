@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
 import { NextIntlClientProvider } from 'next-intl'
-import './globals.css'
+import '@/app/globals.css'
 import { ThemeProvider } from 'next-themes'
 import { APP_DESC, APP_NAME } from '@/config'
 import { getLocale } from '@/lib/locale'

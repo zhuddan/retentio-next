@@ -20,6 +20,7 @@ export default defineConfig([
     '**/node_modules/**',
     '**/pnpm-lock.yaml',
     'package-lock.json',
+    '.agents',
   ]),
 
   // ----------- yml -----------
@@ -161,7 +162,7 @@ export default defineConfig([
 
 
       // 强制 TypeScript 类型注解的冒号前后空格规范
-      '@stylistic/type-annotation-spacing': ['error', {
+      '@stylistic/overrides.arrow': ['error', {
         before: false, // 冒号前不要空格
         after: true, // 冒号后必须有空格
         overrides: {
@@ -192,6 +193,14 @@ export default defineConfig([
       'react/self-closing-comp': ['error', {
         component: true,
         html: false,
+      }],
+
+
+      'no-restricted-imports': ['error', {
+        patterns: [{
+          group: ['./*', '../*'], // 拦截所有以 ./ 和 ../ 开头的导入
+          message: '请使用 @/ 别名进行绝对路径导入，保持项目导入风格统一！',
+        }],
       }],
     },
   },

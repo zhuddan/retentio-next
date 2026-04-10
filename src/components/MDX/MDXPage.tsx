@@ -1,4 +1,4 @@
-import './github-markdown.css'
+import '@/components/MDX/github-markdown.css'
 
 export default function MDXPage({ children }: { children?: React.ReactNode }) {
   return (

@@ -45,5 +45,6 @@
   ],
   "editor.quickSuggestions": {
     "strings": "on"
-  }
+  },
+  "js/ts.preferences.importModuleSpecifier": "non-relative"
 }

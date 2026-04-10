@@ -2,7 +2,7 @@
 import { Moon, Sun } from 'lucide-react'
 import { useTheme } from 'next-themes'
 import { useCallback } from 'react'
-import ClientOnly from '../app/ClientOnly'
+import ClientOnly from '@/components/app/ClientOnly'
 import { Button } from '@heroui/react'
 
 function ThemeButtonInner() {

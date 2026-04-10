@@ -1,7 +1,7 @@
 'use client'
 import type { ModalDialogProps, UseOverlayStateReturn } from '@heroui/react'
 import { Modal } from '@heroui/react'
-import AppButton from './AppButton'
+import AppButton from '@/components/app/AppButton'
 
 interface AppModalProps extends UseOverlayStateReturn {
   title?: string
