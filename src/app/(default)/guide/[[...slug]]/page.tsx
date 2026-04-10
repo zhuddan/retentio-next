@@ -4,14 +4,10 @@ import GuideLocaleFallbackNotice from '@/components/guide/GuideLocaleFallbackNot
 import { APP_DESC, APP_NAME } from '@/config'
 import type { Locale } from '@/lib/locale'
 import { getLocale } from '@/lib/locale'
+import { DEFAULT_LOCALE } from '@/lib/locale.client'
 import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import GuidePage from '@/components/guide/GuidePage'
-import Footer from '@/components/layout/Footer'
-import { Suspense } from 'react'
-import { createPortal } from 'react-dom'
 
-const DEFAULT_LOCALE: Locale = 'en'
 
 interface Frontmatter {
   title?: string
@@ -83,14 +79,11 @@ export default async function Page(props: PageProps<'/guide/[[...slug]]'>) {
   const Context = resolvedDoc.doc.default
 
   return (
-    <GuidePage>
-      <MDXPage>
-        <AnchorScroll />
-        {resolvedDoc.isFallback && <GuideLocaleFallbackNotice />}
-        <Context />
-      </MDXPage>
-    </GuidePage>
-
+    <MDXPage>
+      <AnchorScroll />
+      {resolvedDoc.isFallback && <GuideLocaleFallbackNotice />}
+      <Context />
+    </MDXPage>
   )
 }
 

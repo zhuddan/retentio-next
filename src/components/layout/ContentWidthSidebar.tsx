@@ -3,17 +3,20 @@
 import { Menu } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { useSidebar } from '@/components/layout/SidebarContext'
+import NavigationLink from './NavigationLink'
 
-export default function LayoutContent({
+export default function ContentWidthSidebar({
   children,
+  isNavVisible = true,
 }: {
   children: React.ReactNode
+  isNavVisible?: boolean
 }) {
   const t = useTranslations()
   const { setMobileOpen } = useSidebar()
 
   return (
-    <div className="flex-1 min-w-0 ">
+    <div className="flex-1 min-w-0 min-h-screen">
       <button
         type="button"
         onClick={() => setMobileOpen(true)}
@@ -24,6 +27,10 @@ export default function LayoutContent({
       </button>
       <div className="p-4">
         {children}
+
+        {
+          isNavVisible === true && <NavigationLink />
+        }
       </div>
     </div>
   )

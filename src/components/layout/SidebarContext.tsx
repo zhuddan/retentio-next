@@ -1,13 +1,13 @@
 'use client'
 
 import { SidebarNavItem } from '@/config/sidebar'
-import { createContext, useContext, useState, type ReactNode } from 'react'
+import { createContext, useContext, useMemo, useState, type ReactNode } from 'react'
 
 interface SidebarContextType {
   mobileOpen: boolean
   setMobileOpen: (open: boolean) => void
   items: SidebarNavItem[]
-
+  flattenItems: SidebarNavItem[]
 }
 
 const SidebarContext = createContext<SidebarContextType | null>(null)
@@ -27,12 +27,23 @@ export function SidebarProvider({
   items: SidebarNavItem[]
 }) {
   const [mobileOpen, setMobileOpen] = useState(false)
+  const flattenItems = useMemo(() => {
+    function getSidebarNavItems(items: SidebarNavItem[]): SidebarNavItem[] {
+      return items.flatMap((item) => {
+        if (item.items?.length) return getSidebarNavItems(item.items)
+        return item.href ? [item] : []
+      })
+    }
+    return getSidebarNavItems(items)
+  }, [items])
+
   return (
     <SidebarContext.Provider
       value={{
+        items,
+        flattenItems,
         mobileOpen,
         setMobileOpen,
-        items,
       }}
     >
       <main className="flex max-w-content mx-auto flex-1">

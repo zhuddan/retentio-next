@@ -1,4 +1,5 @@
 'use client'
+
 import { Locale } from 'next-intl'
 
 export const locales = [
@@ -11,3 +12,6 @@ export const locales = [
     value: 'zh-CN',
   },
 ] satisfies { name: string; value: Locale }[]
+
+
+export const DEFAULT_LOCALE: Locale = 'en'

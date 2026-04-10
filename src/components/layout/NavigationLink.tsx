@@ -1,69 +1,21 @@
 'use client'
 
-import { ChevronDown, Menu } from 'lucide-react'
+import { ChevronDown } from 'lucide-react'
 import { usePathname } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import AppLink from '@/components/app/AppLink'
 import { useSidebar } from '@/components/layout/SidebarContext'
-import type { SidebarNavItem } from '@/config/sidebar'
 import clsx from 'clsx'
+import { normalizePath } from '@/utils/string'
 
 
-function normalizePath(path: string) {
-  if (path === '/') return '/'
-  return path.replace(/\/index$/, '').replace(/\/$/, '')
-}
-
-function flattenItems(items: SidebarNavItem[]): SidebarNavItem[] {
-  return items.flatMap((item) => {
-    if (item.items?.length) return flattenItems(item.items)
-    return item.href ? [item] : []
-  })
-}
-
-export default function MDXContent({
-  children,
-}: {
-  children: React.ReactNode
-}) {
-  const pathname = usePathname()
+export default function NavigationLink(){
   const t = useTranslations()
-  const { setMobileOpen, items } = useSidebar()
-
-  const allItems = flattenItems(items)
+  const pathname = usePathname()
+  const { flattenItems: allItems } = useSidebar()
   const currentIndex = allItems.findIndex((item) => normalizePath(item.href ?? '') === normalizePath(pathname))
   const previousItem = currentIndex > 0 ? allItems[currentIndex - 1] : null
   const nextItem = currentIndex >= 0 && currentIndex < allItems.length - 1 ? allItems[currentIndex + 1] : null
-
-  return (
-    <div className="flex-1 min-w-0 min-h-screen ">
-      <button
-        type="button"
-        onClick={() => setMobileOpen(true)}
-        className="sm:hidden flex items-center gap-2 w-full px-4 py-2.5 border-b border-gray-200 dark:border-gray-700 text-sm font-medium hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer"
-      >
-        <Menu className="size-4" />
-        <span>{t('guide-sidebar.menu')}</span>
-      </button>
-
-      <div className="p-4">
-        { children }
-        <NavigationLink previousItem={previousItem} nextItem={nextItem} />
-      </div>
-    </div>
-  )
-}
-
-
-
-function NavigationLink({
-  previousItem,
-  nextItem,
-}: {
-  previousItem: SidebarNavItem | null
-  nextItem: SidebarNavItem | null
-}){
-  const t = useTranslations()
   return (
     <>
       {(previousItem || nextItem) && (

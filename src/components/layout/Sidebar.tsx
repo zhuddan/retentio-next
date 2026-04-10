@@ -95,7 +95,7 @@ function SidebarContent() {
   )
 }
 
-export default function LayoutSidebar() {
+export default function Sidebar() {
   const t = useTranslations()
   const { mobileOpen, setMobileOpen } = useSidebar()
 
