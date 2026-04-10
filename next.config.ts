@@ -19,7 +19,8 @@ const withMDX = createMDX({
     // 加入这两个插件，注意顺序
     remarkPlugins: [
       'remark-frontmatter',
-      ['remark-mdx-frontmatter'],
+      'remark-heading-id',
+      'remark-mdx-frontmatter'
     ],
   },
 })
