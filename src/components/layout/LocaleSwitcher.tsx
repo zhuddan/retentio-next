@@ -31,7 +31,7 @@ export default function LocaleSwitcher() {
       >
         <Languages />
       </Button>
-      <Dropdown.Popover className="">
+      <Dropdown.Popover isNonModal className="">
         <Dropdown.Menu
           selectionMode="single"
           disallowEmptySelection
