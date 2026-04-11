@@ -3,6 +3,18 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSy
 import { join, relative } from 'path'
 import matter from 'gray-matter'
 
+/**
+ * Slugify a heading string (matches github-slugger / rehype-slug behavior).
+ */
+function slugify(text) {
+  return text
+    .toLowerCase()
+    .trim()
+    .replace(/<[^>]*>/g, '')
+    .replace(/[^\p{L}\p{M}\p{N}\p{Pc} -]/gu, '')
+    .replace(/\s+/g, '-')
+}
+
 const contentDirectory = join(process.cwd(), 'src/content')
 const outputDirectory = join(process.cwd(), 'public/search-index')
 
@@ -41,14 +53,15 @@ function generateSearchIndex() {
       const headings = []
       let match
       while ((match = headingRegex.exec(content)) !== null) {
-        headings.push(match[2])
+        const text = match[2]
+        headings.push({ text, id: slugify(text) })
       }
 
       return {
         slug,
         title: data.title || slug,
         description: data.description || '',
-        headings: headings.join(' | '),
+        headings,
       }
     })
 

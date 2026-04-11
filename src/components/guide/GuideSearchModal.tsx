@@ -4,13 +4,25 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { useLocale, useTranslations } from 'next-intl'
 import { Modal } from '@heroui/react'
-import { FileText, Search } from 'lucide-react'
+import { FileText, Hash, Search } from 'lucide-react'
+
+interface SearchHeading {
+  text: string
+  id: string
+}
 
 interface SearchEntry {
   slug: string
   title: string
   description: string
-  headings: string
+  headings: SearchHeading[]
+}
+
+interface SearchResult {
+  slug: string
+  title: string
+  hash?: string
+  isHeading?: boolean
 }
 
 interface GuideSearchModalProps {
@@ -57,22 +69,39 @@ export default function GuideSearchModal({ isOpen, onOpenChange }: GuideSearchMo
     }
   }, [isOpen])
 
-  // Filter results
-  const results = useMemo(() => {
-    if (!query.trim()) return entries
+  // Filter and flatten results: pages + matching headings
+  const results = useMemo<SearchResult[]>(() => {
+    if (!query.trim()) {
+      return entries.map((e) => ({ slug: e.slug, title: e.title }))
+    }
     const q = query.toLowerCase()
-    return entries.filter(
-      (e) =>
-        e.title.toLowerCase().includes(q)
-        || e.headings.toLowerCase().includes(q)
-        || e.description.toLowerCase().includes(q),
-    )
+    const items: SearchResult[] = []
+    for (const entry of entries) {
+      const titleMatch = entry.title.toLowerCase().includes(q)
+      const descMatch = entry.description.toLowerCase().includes(q)
+      const matchingHeadings = entry.headings.filter((h) => h.text.toLowerCase().includes(q))
+
+      if (titleMatch || descMatch) {
+        items.push({ slug: entry.slug, title: entry.title })
+      }
+      for (const h of matchingHeadings) {
+        items.push({ slug: entry.slug, title: h.text, hash: h.id, isHeading: true })
+      }
+      // If page didn't match by title/desc but headings matched, also add the page entry
+      if (!titleMatch && !descMatch && matchingHeadings.length > 0) {
+        items.unshift({ slug: entry.slug, title: entry.title })
+      }
+    }
+    return items
   }, [query, entries])
 
   const navigate = useCallback(
-    (slug: string) => {
+    (result: SearchResult) => {
       onOpenChange(false)
-      router.push(`/guide/${slug}`)
+      const path = result.hash
+        ? `/guide/${result.slug}#${result.hash}`
+        : `/guide/${result.slug}`
+      router.push(path)
     },
     [onOpenChange, router],
   )
@@ -90,7 +119,7 @@ export default function GuideSearchModal({ isOpen, onOpenChange }: GuideSearchMo
       }
       else if (e.key === 'Enter' && results[activeIndex]) {
         e.preventDefault()
-        navigate(results[activeIndex].slug)
+        navigate(results[activeIndex])
       }
     },
     [results, activeIndex, navigate],
@@ -104,7 +133,7 @@ export default function GuideSearchModal({ isOpen, onOpenChange }: GuideSearchMo
       className={'z-9999'}
     >
       <Modal.Container placement="top" aria-label="Guide Search">
-        <Modal.Dialog className="sm:max-w-xl">
+        <Modal.Dialog className="sm:max-w-xl" aria-label="Guide Search">
           {/* Search input area */}
           <div className="flex items-center gap-3 px-4 py-3">
             <Search className="size-5 text-muted shrink-0" />
@@ -132,20 +161,26 @@ export default function GuideSearchModal({ isOpen, onOpenChange }: GuideSearchMo
               )
               : (
                 <ul className="py-2">
-                  {results.map((entry, idx) => (
-                    <li key={entry.slug}>
+                  {results.map((item, idx) => (
+                    <li key={`${item.slug}${item.hash ? `#${item.hash}` : ''}`}>
                       <button
                         type="button"
                         className={`w-full flex items-center gap-3 px-4 py-2.5 text-left transition-colors cursor-pointer ${
+                          item.isHeading ? 'pl-10' : ''
+                        } ${
                           idx === activeIndex
                             ? 'bg-default/50'
                             : 'hover:bg-default/30'
                         }`}
-                        onClick={() => navigate(entry.slug)}
+                        onClick={() => navigate(item)}
                         onMouseEnter={() => setActiveIndex(idx)}
                       >
-                        <FileText className="size-4 text-muted shrink-0" />
-                        <span className="text-sm font-medium truncate">{entry.title}</span>
+                        {item.isHeading
+                          ? <Hash className="size-3.5 text-muted shrink-0" />
+                          : <FileText className="size-4 text-muted shrink-0" />}
+                        <span className={`text-sm truncate ${item.isHeading ? 'text-muted' : 'font-medium'}`}>
+                          {item.title}
+                        </span>
                       </button>
                     </li>
                   ))}
