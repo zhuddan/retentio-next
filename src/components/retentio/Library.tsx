@@ -115,7 +115,7 @@ export default function Library() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {/* Decks column */}
         <div className={`${selectedDeck || selectedCard ? 'hidden md:block' : ''}`}>
-          <Card className="md:min-h-[500px]">
+          <Card className="md:min-h-125">
             <Card.Content>
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-2">
@@ -165,7 +165,7 @@ export default function Library() {
 
         {/* Cards column */}
         <div className={`${!selectedDeck || selectedCard ? 'hidden md:block' : ''}`}>
-          <Card className="h-full md:min-h-[500px]">
+          <Card className="h-full md:min-h-125">
             <Card.Content>
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-2">
@@ -212,7 +212,7 @@ export default function Library() {
         {/* Facts/Detail column */}
         <div className={`${!selectedCard ? 'hidden md:block' : ''}`}>
           {selectedCard ? (
-            <Card className="md:min-h-[500px]">
+            <Card className="md:min-h-125">
               <Card.Content>
                 {/* Card preview */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
@@ -250,7 +250,7 @@ export default function Library() {
               </Card.Content>
             </Card>
           ) : (
-            <Card className="h-full md:min-h-[500px]">
+            <Card className="h-full md:min-h-125">
               <Card.Content>
                 <div className="flex flex-col items-center justify-center py-16 text-center">
                   <Lightbulb className="size-10 text-muted mb-3 opacity-40" />
