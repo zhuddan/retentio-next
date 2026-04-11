@@ -19,7 +19,7 @@ export default function TopNav() {
               <li key={item.href}>
                 <AppButtonLink
                   href={item.href}
-                  style={{ '--radius':'0.1em' }}
+                  style={{ '--radius': '0.1em' }}
                   variant={item.isActive ? 'primary' : 'ghost'}
                 >
                   {item.title}

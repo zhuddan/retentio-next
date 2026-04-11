@@ -1,5 +1,3 @@
-'use client'
-
 import { Locale } from 'next-intl'
 
 export const locales = [

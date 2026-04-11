@@ -189,6 +189,10 @@ export default defineConfig([
       '@stylistic/comma-spacing': ['error', { before: false, after: true }],
 
 
+      // 强制对象字面量的冒号：前面无空格，后面有空格
+      '@stylistic/key-spacing': ['error', { beforeColon: false, afterColon: true }],
+
+
       // 强制没有子节点的组件或 HTML 标签自动转换为自闭合标签
       'react/self-closing-comp': ['error', {
         component: true,
