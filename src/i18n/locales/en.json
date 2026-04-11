@@ -90,6 +90,11 @@
     "next": "Next",
     "fallback-notice": "This document is not available in your current language. You are viewing the English version."
   },
+  "search": {
+    "placeholder": "What are you searching for?",
+    "noResults": "No results found.",
+    "escHint": "ESC"
+  },
   "dashboard": {
     "welcome": "Welcome back, {name}",
     "title": "Here's an overview of your learning progress.",

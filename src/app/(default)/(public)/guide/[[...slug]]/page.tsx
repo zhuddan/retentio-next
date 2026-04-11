@@ -52,17 +52,23 @@ async function resolveDocWithFallback(locale: Locale, slug: string[]) {
   return null
 }
 
-function getMetadataFromFrontmatter(frontmatter?: Frontmatter): Metadata {
+function getMetadataFromFrontmatter(frontmatter?: Frontmatter, slug?: string[]): Metadata {
   if (!frontmatter) {
     return {
       title: APP_NAME,
       description: APP_DESC,
+      alternates: {
+        canonical: 'https://https://retentio.vercel.app/guide',
+      },
     }
   }
 
   return {
     title: frontmatter.title ? `${frontmatter.title} | ${APP_NAME}` : APP_NAME,
     description: frontmatter.description || APP_DESC,
+    alternates: {
+      canonical: `https://retentio.vercel.app/guide/${slug?.join('/') || ''}`,
+    },
   }
 }
 
@@ -92,5 +98,5 @@ export async function generateMetadata(
   const slug = (await params).slug ?? []
   const locale = await getLocale()
   const resolvedDoc = await resolveDocWithFallback(locale, slug)
-  return getMetadataFromFrontmatter(resolvedDoc?.doc.frontmatter)
+  return getMetadataFromFrontmatter(resolvedDoc?.doc.frontmatter, slug)
 }
