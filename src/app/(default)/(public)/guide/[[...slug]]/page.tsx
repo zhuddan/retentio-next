@@ -64,8 +64,8 @@ function getMetadataFromFrontmatter(frontmatter?: Frontmatter, slug?: string[]):
   }
 
   return {
-    title: frontmatter.title ? `${frontmatter.title} | ${APP_NAME}` : APP_NAME,
-    description: frontmatter.description || APP_DESC,
+    title: frontmatter.title,
+    description: frontmatter.description,
     alternates: {
       canonical: `https://retentio.vercel.app/guide/${slug?.join('/') || ''}`,
     },

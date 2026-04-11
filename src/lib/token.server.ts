@@ -25,5 +25,5 @@ export async function setToken(token: string): Promise<void> {
  */
 export async function removeToken(): Promise<void> {
   const cookieStore = await cookies()
-  cookieStore.delete('retentio-token')
+  cookieStore.delete(JWT_COOKIE_NAME)
 }

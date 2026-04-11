@@ -1,4 +1,4 @@
-import { request, setToken, removeToken } from '@/utils/request'
+import { request } from '@/utils/request'
 import type {
   ApiResult,
   AuthResultDTO,
@@ -8,7 +8,8 @@ import type {
   RegisterDTO,
   RegisterResponseDTO,
 } from './auth.schema'
-import { getToken } from '@/lib/token.server'
+import { getToken, setToken, removeToken } from '@/lib/token.server'
+import { logger } from '@/lib/logger'
 
 async function fetchProfileWithTokenService(token: string): Promise<AuthResultDTO> {
   await setToken(token)
@@ -24,6 +25,7 @@ async function fetchProfileWithTokenService(token: string): Promise<AuthResultDT
     }
   } catch {
     await removeToken()
+    logger.error('fetchProfileWithTokenService failed')
     throw new Error('Failed to fetch profile')
   }
 }
@@ -37,7 +39,9 @@ export async function loginService(params: LoginDTO): Promise<ApiResult<AuthResu
     })
     const result = await fetchProfileWithTokenService(loginRes.data.token)
     return { ok: true, data: result }
-  } catch {
+  } catch (e){
+    console.log(e)
+    logger.error({ e }, 'loginService failed')
     await removeToken()
     return { ok: false, error: 'loginFailed' }
   }
@@ -56,7 +60,8 @@ export async function registerService(params: RegisterDTO): Promise<ApiResult<Au
     })
     const result = await fetchProfileWithTokenService(loginRes.data.token)
     return { ok: true, data: result }
-  } catch {
+  } catch (e) {
+    logger.error({ e }, 'registerFailed failed')
     await removeToken()
     return { ok: false, error: 'registerFailed' }
   }
@@ -68,7 +73,8 @@ export async function getProfileService() {
       return null
     }
     return await request<ProfileResponseDTO>('/api/profile')
-  } catch {
+  } catch (e) {
+    logger.error({ e }, 'getProfileService failed')
     return null
   }
 }

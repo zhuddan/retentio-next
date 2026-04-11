@@ -2,6 +2,7 @@ import type { NextRequest } from 'next/server'
 import { NextResponse } from 'next/server'
 import { JWT_COOKIE_NAME, LOGIN_PATH, REGISTER_PATH } from '@/config'
 import { logger } from '@/lib/logger'
+import { getToken } from '@/lib/token.server'
 
 const blacklist = [
   '/dashboard',
@@ -12,6 +13,9 @@ const blacklist = [
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
   const token = request.cookies.get(JWT_COOKIE_NAME)?.value
+
+  logger.info({ v: await getToken() }, `[proxy] ${pathname}, token: ${token}`)
+
   // 检查是否是受保护的路径
   const isProtectedPath = blacklist.some((path) => pathname.startsWith(path))
 
@@ -24,6 +28,7 @@ export async function proxy(request: NextRequest) {
       logger.fatal(`[proxy] no token => redirect(${LOGIN_PATH})`)
       return NextResponse.redirect(url)
     }
+    return NextResponse.next()
   }
   else {
     if(pathname === LOGIN_PATH || pathname === REGISTER_PATH) {
@@ -31,8 +36,8 @@ export async function proxy(request: NextRequest) {
       logger.fatal('[proxy] has token => redirect(/dashboard)')
       return NextResponse.redirect(url)
     }
+    return NextResponse.next()
   }
-  return NextResponse.next()
 }
 export const config = {
   matcher: [

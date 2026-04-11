@@ -31,9 +31,9 @@ export const metadata: Metadata = {
   openGraph: {
     title: `${APP_NAME} - ${APP_DESC}`,
     description: 'Remember more, for longer.',
-    url: 'https://retentio.app',
+    url: 'https://retentio.vercel.app',
     siteName: APP_NAME,
-    images: [{ url: '/og-image.png', width: 1200, height: 630 }],
+    images: [{ url: '/logo.svg', width: 1200, height: 630 }],
     locale: 'en_US',
     type: 'website',
   },
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: `${APP_NAME} - ${APP_DESC}`,
     description: 'Remember more, for longer.',
-    images: ['/og-image.png'],
+    images: ['/logo.svg'],
   },
 
   // 告诉 Google 如何索引
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
 
   // 规范链接（防重复内容）
   alternates: {
-    canonical: 'https://retentio.app',
+    canonical: 'https://retentio.vercel.app',
   },
 }
 
@@ -66,14 +66,7 @@ export default async function RootLayout({
 }>) {
   const locale = await getLocale()
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'WebApplication',
-    name: APP_NAME,
-    description: APP_DESC,
-    url: 'https://retentio.app',
-    applicationCategory: 'EducationApplication',
-  }
+
   return (
     <html
       lang={locale}
@@ -81,10 +74,6 @@ export default async function RootLayout({
       data-scroll-behavior="smooth"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
       <body className="min-h-full flex flex-col overflow-x-hidden">
         <NextIntlClientProvider>
           <AppProvider>

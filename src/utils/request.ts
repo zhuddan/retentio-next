@@ -1,37 +1,11 @@
 
 'use server'
-import { cookies } from 'next/headers'
+
+import { getToken } from '@/lib/token.server'
 
 const BASE_URL = 'https://api.wordupx.com:8443'
 
-export async function getToken(): Promise<string | null> {
-  try {
-    const cookieStore = await cookies()
-    return cookieStore.get('retentio-token')?.value || null
-  } catch {
-    return null
-  }
-}
 
-export async function setToken(token: string): Promise<void> {
-  try {
-    const cookieStore = await cookies()
-    cookieStore.set('retentio-token', token, {
-      path: '/',
-    })
-  } catch (error) {
-    console.error('Failed to set token cookie on server:', error)
-  }
-}
-
-export async function removeToken(): Promise<void> {
-  try {
-    const cookieStore = await cookies()
-    cookieStore.delete('retentio-token')
-  } catch (error) {
-    console.error('Failed to remove token cookie on server:', error)
-  }
-}
 
 export async function request<T>(
   endpoint: string,
@@ -42,6 +16,7 @@ export async function request<T>(
     'Content-Type': 'application/json',
     ...((options.headers as Record<string, string>) || {}),
   }
+
 
   if (token) {
     headers['Authorization'] = `Bearer ${token}`
