@@ -89,6 +89,17 @@
     "next": "下一个",
     "fallback-notice": "当前语言暂无此文档，您现在看到的是英文版本。"
   },
+  "dashboard": {
+    "welcome": "欢迎回来，{name}",
+    "title": "以下是你的学习进度概览。",
+    "totalDecks": "卡组总数",
+    "totalCards": "卡片总数",
+    "dueToday": "今日待复习",
+    "streak": "连续天数",
+    "recentDecks": "最近卡组",
+    "cards": "{count} 张卡片",
+    "due": "{count} 待复习"
+  },
   "auth": {
     "loginTitle": "登录",
     "registerTitle": "注册",

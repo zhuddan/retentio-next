@@ -89,6 +89,17 @@
     "next": "Next",
     "fallback-notice": "This document is not available in your current language. You are viewing the English version."
   },
+  "dashboard": {
+    "welcome": "Welcome back, {name}",
+    "title": "Here's an overview of your learning progress.",
+    "totalDecks": "Total Decks",
+    "totalCards": "Total Cards",
+    "dueToday": "Due Today",
+    "streak": "Day Streak",
+    "recentDecks": "Recent Decks",
+    "cards": "{count} cards",
+    "due": "{count} due"
+  },
   "auth": {
     "loginTitle": "Login",
     "registerTitle": "Register",
