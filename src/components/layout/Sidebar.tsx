@@ -32,6 +32,7 @@ function NavItemLink({
     <AppLink
       href={item.href!}
       isActive={active}
+      prefetch={true}
       className={clsx(
         'block py-1.5 px-2 rounded text-sm transition-colors',
         active && 'bg-accent/10',
