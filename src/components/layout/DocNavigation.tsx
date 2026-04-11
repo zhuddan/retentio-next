@@ -17,9 +17,9 @@ export default function DocNavigation(){
   const previousItem = currentIndex > 0 ? allItems[currentIndex - 1] : null
   const nextItem = currentIndex >= 0 && currentIndex < allItems.length - 1 ? allItems[currentIndex + 1] : null
   return (
-    <>
+    <div className="px-2">
       {(previousItem || nextItem) && (
-        <div className="grid grid-cols-1 gap-4 py-4 mx-auto md:grid-cols-2 md:py-12">
+        <div className="grid  grid-cols-1 gap-4 py-4 mx-auto md:grid-cols-2 md:py-12">
           {previousItem && (
             <AppLink
               href={previousItem.href!}
@@ -58,7 +58,7 @@ export default function DocNavigation(){
           )}
         </div>
       )}
-    </>
+    </div>
   )
 
 }
