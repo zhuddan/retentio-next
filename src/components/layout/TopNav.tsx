@@ -23,7 +23,7 @@ export default function TopNav({ user }: TopNavProps) {
   return (
     <>
       <header
-        className="shadow z-10 dark:border-b bg-background dark:border-gray-700 h-16 sticky top-0"
+        className="shadow z-100 dark:border-b bg-background dark:border-gray-700 h-16 sticky top-0"
       >
         <div className="max-w-content mx-auto flex items-center h-full px-3.5">
           <div className="flex-1 flex justify-start gap-4 items-center">

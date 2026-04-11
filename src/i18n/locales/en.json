@@ -4,7 +4,8 @@
     "about": "About",
     "guide": "Guide",
     "dashboard": "Dashboard",
-    "profile": "Profile"
+    "profile": "Profile",
+    "library": "Library"
   },
   "profile": {
     "title": "Profile",

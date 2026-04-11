@@ -24,6 +24,11 @@ export default function useAppNavMenu() {
         href: '/dashboard',
         isActive: pathname.startsWith('/dashboard'),
       },
+      {
+        title: t('library'),
+        href: '/library',
+        isActive: pathname.startsWith('/library'),
+      },
     ] satisfies IAppNavMenu[]
   }, [t, pathname])
 
