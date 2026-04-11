@@ -101,6 +101,25 @@
     "cards": "{count} cards",
     "due": "{count} due"
   },
+  "library": {
+    "title": "My Library",
+    "import": "Import",
+    "export": "Export",
+    "decks": "Decks",
+    "cards": "Cards",
+    "facts": "Facts",
+    "cardCount": "{count} cards",
+    "createDeck": "Create Deck",
+    "deckName": "Deck Name",
+    "deckDescription": "Description",
+    "emptyDecks": "No decks yet. Create your first deck to get started.",
+    "emptyCards": "Select a deck to view its cards.",
+    "emptyFacts": "Select a card to view its facts.",
+    "front": "Front",
+    "back": "Back",
+    "cancel": "Cancel",
+    "save": "Save"
+  },
   "auth": {
     "loginTitle": "Login",
     "registerTitle": "Register",

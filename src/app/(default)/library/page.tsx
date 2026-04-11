@@ -1,3 +1,5 @@
+import Library from '@/components/retentio/Library'
+
 export default function Page() {
-  return <div>page</div>
+  return <Library />
 }

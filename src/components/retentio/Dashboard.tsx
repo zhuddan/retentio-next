@@ -72,7 +72,7 @@ export default async function Dashboard({ user }: DashboardProps) {
               <div className="flex gap-1.5 mt-2">
                 <Chip size="sm" variant="secondary">{t('cards', { count: deck.cards })}</Chip>
                 {deck.due > 0 && (
-                  <Chip size="sm" variant="warning">{t('due', { count: deck.due })}</Chip>
+                  <Chip size="sm" variant="tertiary">{t('due', { count: deck.due })}</Chip>
                 )}
               </div>
             </Card.Content>

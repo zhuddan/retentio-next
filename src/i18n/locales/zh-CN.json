@@ -101,6 +101,25 @@
     "cards": "{count} 张卡片",
     "due": "{count} 待复习"
   },
+  "library": {
+    "title": "我的资料库",
+    "import": "导入",
+    "export": "导出",
+    "decks": "卡组",
+    "cards": "卡片",
+    "facts": "知识点",
+    "cardCount": "{count} 张卡片",
+    "createDeck": "创建卡组",
+    "deckName": "卡组名称",
+    "deckDescription": "描述",
+    "emptyDecks": "还没有卡组。创建你的第一个卡组开始吧。",
+    "emptyCards": "选择一个卡组来查看其卡片。",
+    "emptyFacts": "选择一张卡片来查看其知识点。",
+    "front": "正面",
+    "back": "背面",
+    "cancel": "取消",
+    "save": "保存"
+  },
   "auth": {
     "loginTitle": "登录",
     "registerTitle": "注册",
