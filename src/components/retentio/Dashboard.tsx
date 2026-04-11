@@ -32,7 +32,7 @@ export default async function Dashboard({ user }: DashboardProps) {
   const t = await getTranslations('dashboard')
 
   return (
-    <div className="py-6 md:py-10 max-w-5xl w-full px-4 md:px-6 mx-auto">
+    <div className="py-6 md:py-10 max-w-content w-full px-4 md:px-6 mx-auto">
       <div className="mb-6">
         <h1 className="text-2xl md:text-3xl font-bold">
           {t('welcome', { name: user.data.username })}

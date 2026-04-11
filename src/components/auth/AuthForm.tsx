@@ -52,7 +52,7 @@ export default function AuthForm({ type }: { type: 'login' | 'register' }) {
 
 
   return (
-    <div className="flex-1 sm:min-h-[calc(100vh-270px)] pt-8 max-w-5xl w-full px-2 sm:px-4 md:px-6 mx-auto box-border space-y-2">
+    <div className="flex-1 sm:min-h-[calc(100vh-270px)] pt-8 max-w-content w-full px-2 sm:px-4 md:px-6 mx-auto box-border space-y-2">
       <div className="max-w-lg mx-auto space-y-4 py-8 px-2 sm:p-0">
         <Card>
           <Card.Header>
