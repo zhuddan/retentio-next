@@ -19,6 +19,6 @@ export async function generateMetadata() {
   const t = await getTranslations()
   return {
     title: t('nav.dashboard'),
-    description: t('dashboard.welcome', { 'name': 'ss' }),
+    description: t('dashboard.welcome', { 'name': `${user?.data.username}` }),
   } satisfies Metadata
 }
