@@ -1,3 +1,4 @@
+import { JWT_COOKIE_NAME } from '@/config'
 import { cookies } from 'next/headers'
 
 /**
@@ -5,7 +6,7 @@ import { cookies } from 'next/headers'
  */
 export async function getToken(): Promise<string | null> {
   const cookieStore = await cookies()
-  return cookieStore.get('retentio-token')?.value || null
+  return cookieStore.get(JWT_COOKIE_NAME)?.value || null
 }
 
 /**
@@ -13,7 +14,7 @@ export async function getToken(): Promise<string | null> {
  */
 export async function setToken(token: string): Promise<void> {
   const cookieStore = await cookies()
-  cookieStore.set('retentio-token', token, {
+  cookieStore.set(JWT_COOKIE_NAME, token, {
     path: '/',
     // Consider adding httpOnly, secure, sameSite options for production
   })
