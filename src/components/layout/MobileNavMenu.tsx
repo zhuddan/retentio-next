@@ -1,4 +1,5 @@
 'use client'
+import { useEffect } from 'react'
 import clsx from 'clsx'
 import AppLink from '@/components/app/AppLink'
 import useAppNavMenu from '@/hooks/useAppNavMenu'
@@ -10,6 +11,13 @@ interface MobileNavMenuProps {
 
 export default function MobileNavMenu({ open, onClose }: MobileNavMenuProps) {
   const { navMenu } = useAppNavMenu()
+
+  useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : ''
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [open])
 
   return (
     <aside
