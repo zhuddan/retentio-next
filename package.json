@@ -3,9 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
+    "generate:md": "node scripts/generate-index.mjs",
+    "dev": "npm run generate:md && next dev",
+    "build": "npm run generate:md && next build",
+    "start": "npm run generate:md && next start",
     "lint": "eslint --fix"
   },
   "dependencies": {
@@ -16,6 +17,7 @@
     "@next/mdx": "^16.2.2",
     "@types/mdx": "^2.0.13",
     "clsx": "^2.1.1",
+    "fast-glob": "^3.3.3",
     "fuse.js": "^7.3.0",
     "gray-matter": "^4.0.3",
     "lucide-react": "^1.7.0",
