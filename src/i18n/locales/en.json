@@ -3,7 +3,14 @@
     "home": "Home",
     "about": "About",
     "guide": "Guide",
-    "dashboard": "Dashboard"
+    "dashboard": "Dashboard",
+    "profile": "Profile"
+  },
+  "profile": {
+    "title": "Profile",
+    "username": "Username",
+    "email": "Email",
+    "memberSince": "Member Since"
   },
   "theme": {
     "light": "Light",
@@ -81,6 +88,30 @@
     "previous": "Previous",
     "next": "Next",
     "fallback-notice": "This document is not available in your current language. You are viewing the English version."
+  },
+  "auth": {
+    "loginTitle": "Login",
+    "registerTitle": "Register",
+    "loginDescription": "Sign in to your account",
+    "registerDescription": "Create a new account",
+    "usernameLabel": "Username",
+    "usernamePlaceholder": "Enter your username",
+    "emailLabel": "Email",
+    "emailPlaceholder": "Enter your email",
+    "passwordLabel": "Password",
+    "passwordPlaceholder": "Enter your password",
+    "confirmPasswordLabel": "Confirm Password",
+    "confirmPasswordPlaceholder": "Enter your password again",
+    "loginButton": "Login",
+    "registerButton": "Register",
+    "noAccount": "Don't have an account?",
+    "goRegister": "Register",
+    "goLogin": "Login",
+    "termsWarning": "Please agree to the Terms of Service and Privacy Policy",
+    "termsAgree": "I agree to the",
+    "termsOfService": "Terms of Service",
+    "termsAnd": "and",
+    "privacyPolicy": "Privacy Policy"
   },
   "common": {
     "login": "Login",

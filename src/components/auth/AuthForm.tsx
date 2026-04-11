@@ -3,6 +3,7 @@
 import type { FormEvent } from 'react'
 import { Card, Form } from '@heroui/react'
 import { useSearchParams } from 'next/navigation'
+import { useTranslations } from 'next-intl'
 import { startTransition, useActionState, useCallback, useMemo, useState } from 'react'
 import { LOGIN_PATH, REGISTER_PATH } from '@/config'
 import { loginAction, registerAction } from '@/modules/auth/auth.action'
@@ -15,6 +16,7 @@ import TermsAgreement from '@/components/auth/TermsAgreement'
 import { showWarningToast } from '@/lib/ui'
 
 export default function AuthForm({ type }: { type: 'login' | 'register' }) {
+  const t = useTranslations('auth')
   const searchParams = useSearchParams()
 
   const redirectPath = useMemo(() => {
@@ -42,11 +44,11 @@ export default function AuthForm({ type }: { type: 'login' | 'register' }) {
     const formData = new FormData(event.target as HTMLFormElement)
     // 校验表单中的 terms 字段
     if (!formData.get('terms')) {
-      showWarningToast('请同意服务条款和隐私政策')
+      showWarningToast(t('termsWarning'))
       return
     }
     startTransition(() => action(formData))
-  }, [action])
+  }, [action, t])
 
 
   return (
@@ -54,8 +56,8 @@ export default function AuthForm({ type }: { type: 'login' | 'register' }) {
       <div className="max-w-lg mx-auto space-y-4 py-8 px-2 sm:p-0">
         <Card>
           <Card.Header>
-            <Card.Title>{isLogin ? '登录' : '注册'}</Card.Title>
-            <Card.Description>{isLogin ? '登录你的账号' : '创建一个新账号'}</Card.Description>
+            <Card.Title>{isLogin ? t('loginTitle') : t('registerTitle')}</Card.Title>
+            <Card.Description>{isLogin ? t('loginDescription') : t('registerDescription')}</Card.Description>
           </Card.Header>
           <Form
             action={action}
@@ -65,10 +67,10 @@ export default function AuthForm({ type }: { type: 'login' | 'register' }) {
             <Card.Content>
               <div className="w-full justify-center items-center space-y-4">
                 <AppInput
-                  label="用户名"
+                  label={t('usernameLabel')}
                   name="username"
                   isRequired
-                  placeholder="请输入用户名"
+                  placeholder={t('usernamePlaceholder')}
                   variant="secondary"
                   defaultValue={state?.data?.username}
                 />
@@ -76,11 +78,11 @@ export default function AuthForm({ type }: { type: 'login' | 'register' }) {
                 {
                   !isLogin && (
                     <AppInput
-                      label="邮箱"
+                      label={t('emailLabel')}
                       name="email"
                       type="email"
                       isRequired
-                      placeholder="请输入邮箱"
+                      placeholder={t('emailPlaceholder')}
                       variant="secondary"
                       defaultValue={state?.data?.email}
                     />
@@ -88,10 +90,10 @@ export default function AuthForm({ type }: { type: 'login' | 'register' }) {
                 }
                 <AppPasswordInput
                   isRequired
-                  label="密码"
+                  label={t('passwordLabel')}
                   name="password"
                   variant="secondary"
-                  placeholder="请输入密码"
+                  placeholder={t('passwordPlaceholder')}
                   defaultValue={state?.data?.password}
                   minLength={isLogin ? 6 : 8}
                 />
@@ -100,10 +102,10 @@ export default function AuthForm({ type }: { type: 'login' | 'register' }) {
                   !isLogin && (
                     <AppPasswordInput
                       isRequired
-                      label="确认密码"
+                      label={t('confirmPasswordLabel')}
                       name="confirmPassword"
                       variant="secondary"
-                      placeholder="请再次输入密码"
+                      placeholder={t('confirmPasswordPlaceholder')}
                       defaultValue={state?.data?.confirmPassword}
                       minLength={8}
                     />
@@ -129,17 +131,17 @@ export default function AuthForm({ type }: { type: 'login' | 'register' }) {
                     type="submit"
                     size="lg"
                   >
-                    {isLogin ? '登录' : '注册'}
+                    {isLogin ? t('loginButton') : t('registerButton')}
                   </AppButton>
                 </div>
                 <p className="text-sm text-center text-default-500">
-                  暂无账号？
+                  {t('noAccount')}
                   <AppLink
                     className="ml-1 text-sm"
-                    color="primary"
+                    isActive
                     href={isLogin ? REGISTER_PATH : LOGIN_PATH}
                   >
-                    {isLogin ? '去注册' : '去登录'}
+                    {isLogin ? t('goRegister') : t('goLogin')}
                   </AppLink>
                 </p>
               </div>

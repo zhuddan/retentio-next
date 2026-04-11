@@ -1,6 +1,7 @@
 'use client'
 
 import { Checkbox, Description, Label } from '@heroui/react'
+import { useTranslations } from 'next-intl'
 import AppLink from '@/components/app/AppLink'
 
 interface TermsAgreementProps {
@@ -12,6 +13,7 @@ export default function TermsAgreement({
   defaultSelected,
   onChange,
 }: TermsAgreementProps) {
+  const t = useTranslations('auth')
   return (
     <Description
       className="text-small flex items-center"
@@ -30,7 +32,7 @@ export default function TermsAgreement({
         <Checkbox.Content>
           <Label htmlFor="basic-terms" className="hover:cursor-pointer">
             <span>
-              我同意
+              {t('termsAgree')}
             </span>
             <AppLink
               onClick={(e) => e.stopPropagation()}
@@ -39,10 +41,10 @@ export default function TermsAgreement({
               target="_blank"
               href="/terms"
             >
-              服务条款
+              {t('termsOfService')}
             </AppLink>
             <span>
-              和
+              {t('termsAnd')}
             </span>
             <AppLink
               onClick={(e) => e.stopPropagation()}
@@ -51,7 +53,7 @@ export default function TermsAgreement({
               target="_blank"
               href="/privacy"
             >
-              隐私政策
+              {t('privacyPolicy')}
             </AppLink>
           </Label>
         </Checkbox.Content>
