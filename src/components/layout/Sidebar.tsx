@@ -23,7 +23,11 @@ function NavItemLink({
 }) {
   const pathname = usePathname()
   const t = useTranslations()
+  const { setMobileOpen } = useSidebar()
   const active = item.href === pathname
+  function handleNavigate() {
+    setMobileOpen(false)
+  }
   return (
     <AppLink
       href={item.href!}
@@ -32,6 +36,7 @@ function NavItemLink({
         'block py-1.5 px-2 rounded text-sm transition-colors',
         active && 'bg-accent/10',
       )}
+      onNavigate={handleNavigate}
     >
       {t(item.titleKey)}
     </AppLink>
@@ -104,7 +109,7 @@ export default function Sidebar() {
       {/* Mobile drawer - starts below TopNav (top-16) */}
       <aside
         className={clsx(
-          'sm:hidden fixed top-16.25 bottom-0 left-0 z-40 w-64 bg-white dark:bg-gray-900 shadow-lg overflow-y-auto transition-transform duration-300',
+          'md:hidden fixed top-16.25 bottom-0 left-0 z-40 w-64 bg-white dark:bg-gray-900 shadow-lg overflow-y-auto transition-transform duration-300',
           mobileOpen ? 'translate-x-0' : '-translate-x-full',
         )}
       >
@@ -124,7 +129,7 @@ export default function Sidebar() {
 
       {/* Desktop sidebar */}
       <aside
-        className="hidden sm:block w-56 shrink-0 overflow-y-auto sticky top-16 h-[calc(100vh-64px)] self-start border-r bottom-0 border-gray-200 dark:border-gray-700"
+        className="hidden md:block w-56 shrink-0 overflow-y-auto sticky top-16 h-[calc(100vh-64px)] self-start border-r bottom-0 border-gray-200 dark:border-gray-700"
       >
         <SidebarContent />
       </aside>

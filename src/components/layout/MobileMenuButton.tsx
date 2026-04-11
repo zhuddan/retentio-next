@@ -11,7 +11,7 @@ export default function MobileMenuButton({ open, onToggle }: MobileMenuButtonPro
     <button
       type="button"
       onClick={onToggle}
-      className="sm:hidden flex flex-col justify-center items-center size-9 gap-1.5 cursor-pointer"
+      className="md:hidden flex flex-col justify-center items-center size-9 gap-1.5 cursor-pointer"
       aria-label={open ? 'Close menu' : 'Open menu'}
     >
       <span

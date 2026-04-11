@@ -20,7 +20,7 @@ export default function MainContent({
       <button
         type="button"
         onClick={() => setMobileOpen(true)}
-        className="sm:hidden flex items-center gap-2 w-full px-4 py-2.5 border-b border-gray-200 dark:border-gray-700 text-sm font-medium hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer"
+        className="md:hidden flex items-center gap-2 w-full px-4 py-2.5 border-b border-gray-200 dark:border-gray-700 text-sm font-medium hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer sticky top-16 z-10 bg-background"
       >
         <Menu className="size-4" />
         <span>{t('guide-sidebar.menu')}</span>

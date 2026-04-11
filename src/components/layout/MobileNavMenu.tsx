@@ -22,7 +22,7 @@ export default function MobileNavMenu({ open, onClose }: MobileNavMenuProps) {
   return (
     <aside
       className={clsx(
-        'sm:hidden fixed top-16.25 left-0 right-0 bottom-0 z-40 bg-background shadow-lg overflow-y-auto transition-transform duration-0',
+        'md:hidden fixed top-16.25 left-0 right-0 bottom-0 z-40 bg-background shadow-lg overflow-y-auto transition-transform duration-0',
         open ? 'translate-y-0' : 'translate-y-full pointer-events-none',
       )}
     >
