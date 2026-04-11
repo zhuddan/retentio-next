@@ -82,6 +82,10 @@
     "next": "下一个",
     "fallback-notice": "当前语言暂无此文档，您现在看到的是英文版本。"
   },
+  "common": {
+    "login": "登录",
+    "logout": "退出登录"
+  },
   "guide-sidebar": {
     "menu": "菜单",
     "guide": "指南",

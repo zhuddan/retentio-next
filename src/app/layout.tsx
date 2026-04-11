@@ -3,9 +3,9 @@ import { Geist, Geist_Mono } from 'next/font/google'
 import { NextIntlClientProvider } from 'next-intl'
 import { APP_DESC, APP_NAME } from '@/config'
 import { getLocale } from '@/lib/locale.server'
-import { ThemeProvider } from '@/provider/ThemeProvider'
 
 import '@/app/globals.css'
+import { AppProvider } from '@/provider/AppProvider'
 
 
 const geistSans = Geist({
@@ -38,9 +38,9 @@ export default async function RootLayout({
     >
       <body className="min-h-full flex flex-col overflow-x-hidden">
         <NextIntlClientProvider>
-          <ThemeProvider attribute={['class', 'data-theme']}>
+          <AppProvider>
             {children}
-          </ThemeProvider>
+          </AppProvider>
         </NextIntlClientProvider>
       </body>
     </html>

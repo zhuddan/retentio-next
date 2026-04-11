@@ -200,12 +200,12 @@ export default defineConfig([
       }],
 
 
-      'no-restricted-imports': ['error', {
-        patterns: [{
-          group: ['./*', '../*'], // 拦截所有以 ./ 和 ../ 开头的导入
-          message: '请使用 @/ 别名进行绝对路径导入，保持项目导入风格统一！',
-        }],
-      }],
+      // 'no-restricted-imports': ['error', {
+      //   patterns: [{
+      //     group: ['./*', '../*'], // 拦截所有以 ./ 和 ../ 开头的导入
+      //     message: '请使用 @/ 别名进行绝对路径导入，保持项目导入风格统一！',
+      //   }],
+      // }],
     },
   },
   {

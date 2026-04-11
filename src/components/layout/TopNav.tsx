@@ -4,11 +4,17 @@ import LocaleSwitcher from '@/components/layout/LocaleSwitcher'
 import ThemeButton from '@/components/layout/ThemeButton'
 import MobileMenuButton from '@/components/layout/MobileMenuButton'
 import MobileNavMenu from '@/components/layout/MobileNavMenu'
+import UserButton from '@/components/auth/UserButton'
 import AppLogo from '@/components/app/AppLogo'
 import useAppNavMenu from '@/hooks/useAppNavMenu'
 import { AppButtonLink } from '@/components/app/AppButtonLink'
+import { ProfileResponseDTO } from '@/modules/auth/auth.schema'
 
-export default function TopNav() {
+interface TopNavProps {
+  user?: ProfileResponseDTO | null
+}
+
+export default function TopNav({ user }: TopNavProps) {
   const { navMenu } = useAppNavMenu()
   const [mobileOpen, setMobileOpen] = useState(false)
   const toggleMobile = useCallback(() => setMobileOpen((v) => !v), [])
@@ -40,6 +46,7 @@ export default function TopNav() {
           <div className="flex-1 flex justify-end gap-2">
             <LocaleSwitcher />
             <ThemeButton />
+            <UserButton user={user} />
             <MobileMenuButton open={mobileOpen} onToggle={toggleMobile} />
           </div>
         </div>

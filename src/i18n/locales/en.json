@@ -82,6 +82,10 @@
     "next": "Next",
     "fallback-notice": "This document is not available in your current language. You are viewing the English version."
   },
+  "common": {
+    "login": "Login",
+    "logout": "Logout"
+  },
   "guide-sidebar": {
     "menu": "Menu",
     "guide": "Guide",

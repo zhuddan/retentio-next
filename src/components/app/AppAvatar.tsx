@@ -14,7 +14,6 @@ export default function AppAvatar({
   ...imgProps
 
 }: AppAvatarProps) {
-  const _src = src ?? '/logo.svg'
   return (
     <Avatar
       color={color}
@@ -23,7 +22,7 @@ export default function AppAvatar({
       className={className}
     >
       <Avatar.Image
-        src={_src}
+        src={src}
         {...imgProps}
       />
       {

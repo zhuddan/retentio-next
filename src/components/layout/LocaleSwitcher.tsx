@@ -1,4 +1,4 @@
-import { setLocale } from '@/actions/locale'
+import { setLocale } from '@/modules/locale/locale.action'
 import { useLocale } from 'next-intl'
 import { startTransition, useMemo } from 'react'
 import { Dropdown, Label, Selection } from '@heroui/react'

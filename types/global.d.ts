@@ -9,7 +9,7 @@ declare global {
     /**
      * 表单错误
      */
-    // validationErrors?: import('@react-types/shared').ValidationErrors
+    validationErrors?: import('@react-types/shared').ValidationErrors
     /**
      * 服务错误
      */
