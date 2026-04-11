@@ -5,7 +5,7 @@ import { Dropdown, Label, Selection } from '@heroui/react'
 import { Check, Languages } from 'lucide-react'
 
 import { Button } from '@heroui/react'
-import { locales } from '@/lib/locale.client'
+import { locales } from '@/lib/locale'
 import clsx from 'clsx'
 export default function LocaleSwitcher() {
   const locale = useLocale()

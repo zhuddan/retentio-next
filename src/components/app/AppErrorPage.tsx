@@ -5,7 +5,7 @@ import { useEffect } from 'react'
 import AppLink from '@/components/app/AppLink'
 import { useTranslations } from 'next-intl'
 
-export default function ErrorPage({
+export default function AppErrorPage({
   code,
   message,
   error,
@@ -20,7 +20,6 @@ export default function ErrorPage({
   const t = useTranslations()
   useEffect(() => {
     // Log the error to an error reporting service
-
     console.log(error)
   }, [error])
 

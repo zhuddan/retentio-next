@@ -21,6 +21,10 @@ const withMDX = createMDX({
       'remark-frontmatter',
       'remark-mdx-frontmatter',
     ],
+    rehypePlugins: [
+      ['rehype-slug'],
+      // ['rehype-autolink-headings', { behavior: 'wrap' }],
+    ],
   },
 })
 

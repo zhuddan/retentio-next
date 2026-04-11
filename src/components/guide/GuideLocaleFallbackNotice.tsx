@@ -1,3 +1,4 @@
+'use client'
 import { Alert } from '@heroui/react'
 import { useTranslations } from 'next-intl'
 

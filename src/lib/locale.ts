@@ -1,15 +1,15 @@
-'use server'
-import { cookies } from 'next/headers'
+import { Locale } from 'next-intl'
 
-const localeNames = ['en', 'zh-CN'] as const
+export const locales = [
+  {
+    name: 'English',
+    value: 'en',
+  },
+  {
+    name: '中文',
+    value: 'zh-CN',
+  },
+] satisfies { name: string; value: Locale }[]
 
-export type Locale = (typeof localeNames)[number]
 
-export async function getLocale(): Promise<Locale> {
-  const store = await cookies()
-  const locale = (store.get('locale')?.value || 'en') as Locale
-  const fullLocale = localeNames.includes(locale)
-    ? locale
-    : 'en'
-  return fullLocale
-}
+export const DEFAULT_LOCALE: Locale = 'en'

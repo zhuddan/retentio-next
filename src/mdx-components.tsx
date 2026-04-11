@@ -1,4 +1,4 @@
-import { Heading } from '@/components/MDX/Heading';
+import { Heading } from '@/components/MDX/Heading'
 import type { MDXComponents } from 'mdx/types'
 
 const components: MDXComponents = {
@@ -8,7 +8,7 @@ const components: MDXComponents = {
   h4: (props) => <Heading level={4} {...props} />,
   h5: (props) => <Heading level={5} {...props} />,
   h6: (props) => <Heading level={6} {...props} />,
-};
+}
 
 export function useMDXComponents(): MDXComponents {
   return components

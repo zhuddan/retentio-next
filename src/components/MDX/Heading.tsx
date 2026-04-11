@@ -18,7 +18,6 @@ export const Heading = ({ level, children, id, className = '', ...props }: Headi
       {...props}
     >
       {children}
-
       {id && (
         <a
           href={`#${id}`}

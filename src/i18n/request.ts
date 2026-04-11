@@ -1,4 +1,4 @@
-import { getLocale } from '@/lib/locale'
+import { getLocale } from '@/lib/locale.server'
 import { getRequestConfig } from 'next-intl/server'
 
 export default getRequestConfig(async () => {
