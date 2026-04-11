@@ -24,7 +24,7 @@ export default function AppErrorPage({
   }, [error])
 
   return (
-    <div className="flex-1 flex flex-col items-center justify-center h-screen bg-linear-to-r dark:from-gray-950 dark:to-gray-800 dark:text-white ">
+    <div className="flex-1 flex flex-col items-center justify-center h-[50vh] md:h-screen">
       <h1
         className="text-4xl font-bold bg-linear-to-r from-black to-gray-700 dark:from-gray-700 dark:to-gray-400 bg-clip-text text-transparent animate-bounce-in "
       >

@@ -16,7 +16,7 @@ export default function MainContent({
   const { setMobileOpen } = useSidebar()
 
   return (
-    <div className="flex-1 min-w-0 min-h-screen">
+    <div className="flex-1 min-w-0 md:min-h-screen">
       <button
         type="button"
         onClick={() => setMobileOpen(true)}
@@ -25,12 +25,10 @@ export default function MainContent({
         <Menu className="size-4" />
         <span>{t('guide-sidebar.menu')}</span>
       </button>
-      <div className="p-4">
-        {children}
-        {
-          isNavVisible === true && <DocNavigation />
-        }
-      </div>
+      {children}
+      {
+        isNavVisible === true && <DocNavigation />
+      }
     </div>
   )
 }
