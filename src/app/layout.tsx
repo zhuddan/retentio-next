@@ -1,10 +1,12 @@
 import type { Metadata } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
 import { NextIntlClientProvider } from 'next-intl'
-import '@/app/globals.css'
-import { ThemeProvider } from 'next-themes'
 import { APP_DESC, APP_NAME } from '@/config'
 import { getLocale } from '@/lib/locale.server'
+import { ThemeProvider } from '@/provider/ThemeProvider'
+
+import '@/app/globals.css'
+
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
