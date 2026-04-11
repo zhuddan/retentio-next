@@ -1,0 +1,28 @@
+import { cookies } from 'next/headers'
+
+/**
+ * Get token from cookie (server-side only)
+ */
+export async function getToken(): Promise<string | null> {
+  const cookieStore = await cookies()
+  return cookieStore.get('retentio-token')?.value || null
+}
+
+/**
+ * Set token in cookie (server-side only)
+ */
+export async function setToken(token: string): Promise<void> {
+  const cookieStore = await cookies()
+  cookieStore.set('retentio-token', token, {
+    path: '/',
+    // Consider adding httpOnly, secure, sameSite options for production
+  })
+}
+
+/**
+ * Remove token cookie (server-side only)
+ */
+export async function removeToken(): Promise<void> {
+  const cookieStore = await cookies()
+  cookieStore.delete('retentio-token')
+}
